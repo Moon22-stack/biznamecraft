@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Colors, Naming Psychology & SEO Guides — BizNameCraft Blog</title>
+<meta name="description" content="Free guides on brand color psychology, startup branding checklist, business naming science, and beginner SEO. Everything a founder needs to know.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090f;--surface:#11111a;--border:#252535;--text:#ece9f8;--muted:#6b6b88;--accent:#c8f060;--violet:#8b7fff;--coral:#ff7c5c;--teal:#3dddc8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;}
+.ad-slot{background:var(--surface);border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;}
+.top-ad{background:var(--surface);border-bottom:1px solid var(--border);padding:10px;display:flex;justify-content:center;}
+nav{background:rgba(9,9,15,0.95);border-bottom:1px solid var(--border);padding:0 24px;}
+.nav-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;}
+.logo{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:900;color:var(--accent);text-decoration:none;}
+.logo span{color:var(--text);}
+.nav-l{color:var(--muted);font-size:0.8rem;text-decoration:none;padding:6px 12px;border-radius:7px;transition:all 0.15s;}
+.nav-l:hover{color:var(--text);background:var(--surface);}
+.page{max-width:900px;margin:0 auto;padding:60px 24px;}
+
+/* INDEX */
+.blog-hero{margin-bottom:48px;}
+.blog-hero h1{font-family:'Fraunces',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-1px;margin-bottom:10px;}
+.blog-hero p{color:var(--muted);font-size:0.9rem;max-width:520px;}
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:40px;}
+.post-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;cursor:pointer;transition:all 0.2s;text-decoration:none;display:block;color:inherit;}
+.post-card:hover{border-color:#444;transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.3);}
+.post-cat{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:9px;}
+.post-cat.naming{color:var(--violet);}
+.post-cat.color{color:var(--coral);}
+.post-cat.branding{color:var(--teal);}
+.post-cat.seo{color:var(--accent);}
+.post-title{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;line-height:1.25;margin-bottom:9px;}
+.post-excerpt{font-size:0.77rem;color:var(--muted);line-height:1.6;}
+.post-meta{font-size:0.67rem;color:#3a3a4a;margin-top:12px;}
+.ad-mid{display:flex;justify-content:center;margin:36px 0;}
+
+/* ARTICLES */
+.article{display:none;max-width:720px;margin:0 auto;}
+.article.active{display:block;}
+.art-back{background:none;border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.77rem;padding:7px 14px;border-radius:8px;cursor:pointer;margin-bottom:30px;transition:all 0.15s;}
+.art-back:hover{border-color:var(--accent);color:var(--accent);}
+.art-cat{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:11px;}
+.article h1{font-family:'Fraunces',serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:14px;}
+.art-meta{font-size:0.7rem;color:var(--muted);margin-bottom:32px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.art-body h2{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700;margin:32px 0 12px;color:var(--accent);}
+.art-body h3{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;margin:22px 0 9px;}
+.art-body p{font-size:0.87rem;color:#ccc;line-height:1.8;margin-bottom:15px;}
+.art-body ul,.art-body ol{padding-left:20px;margin-bottom:15px;}
+.art-body li{font-size:0.86rem;color:#ccc;line-height:1.7;margin-bottom:6px;}
+.art-body strong{color:var(--text);}
+.tip-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:15px 18px;margin:18px 0;font-size:0.82rem;color:#ccc;}
+.art-cta{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px;margin:36px 0;text-align:center;}
+.art-cta h3{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+.art-cta p{font-size:0.8rem;color:var(--muted);margin-bottom:16px;}
+.art-cta a{background:var(--accent);color:#09090f;border-radius:9px;font-family:'Fraunces',serif;font-size:0.95rem;font-weight:700;padding:11px 24px;text-decoration:none;display:inline-block;}
+.art-cta a:hover{background:#d8ff6a;}
+
+/* PALETTE VISUAL */
+.palette-visual{display:flex;border-radius:10px;overflow:hidden;height:56px;margin:18px 0;}
+.pv-swatch{flex:1;}
+.color-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.8rem;}
+.color-table th{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);color:var(--muted);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:400;}
+.color-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:#ccc;vertical-align:middle;}
+.color-dot{width:18px;height:18px;border-radius:4px;display:inline-block;margin-right:8px;vertical-align:middle;}
+
+/* ============================================
+   MOBILE OPTIMIZATION — Full Responsive Suite
+   ============================================ */
+
+/* Base mobile resets */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; height: auto; }
+table { width: 100%; overflow-x: auto; display: block; }
+
+/* Touch-friendly buttons & links */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+button { min-height: 44px; }
+
+/* ---- 768px TABLET ---- */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.15rem; }
+  .nav-links 
+  .nav-cta { font-size: 0.75rem; padding: 7px 13px; }
+
+  /* Hero */
+  .hero { padding: 60px 16px 48px; }
+  .hero h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); letter-spacing: -1.5px; }
+  .hero-sub { font-size: 0.92rem; }
+  .hero-actions { flex-direction: column; align-items: center; gap: 10px; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 340px; text-align: center; padding: 14px 20px; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .stat-num { font-size: 1.6rem; }
+  .free-strip { padding: 10px 14px; border-radius: 12px; gap: 6px; }
+  .free-item { font-size: 0.7rem; padding: 0 8px; }
+  .free-divider { display: none; }
+
+  /* Sections */
+  .section { padding: 48px 16px; }
+  .section-title { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+  .how-section { padding: 48px 16px; }
+  .steps { grid-template-columns: 1fr; gap: 24px; }
+  .tools-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tool-card { padding: 22px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .related-grid { grid-template-columns: 1fr; }
+  .faq-q { font-size: 0.85rem; padding: 15px 16px; }
+  .faq-a { padding: 0 16px 14px; }
+  .cta-section { padding: 64px 16px; }
+  .ad-center { padding: 0 8px; }
+  .ad-slot.ad-leaderboard, .ad-leaderboard { width: 100% !important; height: 60px !important; }
+
+  /* Form */
+  .form-wrap { padding: 0 14px; }
+  .form-card { padding: 22px 18px; border-radius: 16px; }
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .gen-btn { font-size: 1rem; padding: 14px; }
+  input, select, textarea { font-size: 16px !important; } /* prevent zoom on iOS */
+
+  /* Results */
+  .results-grid, .names-grid, .colors-grid { grid-template-columns: 1fr; }
+  .palette-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .export-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .swatches-row { height: 80px; }
+
+  /* Blog */
+  .blog-hero h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+  .posts-grid { grid-template-columns: 1fr; }
+  .post-card { padding: 20px; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .article h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .art-body h2 { font-size: 1.2rem; }
+  .vol-links { gap: 6px; }
+  .vol-link { font-size: 0.7rem; padding: 6px 11px; }
+
+  /* Social kit */
+  .posts-grid { grid-template-columns: 1fr; }
+  .schedule-table { font-size: 0.72rem; }
+  .schedule-table td, .schedule-table th { padding: 8px 10px; }
+
+  /* Footer */
+  .footer-links { gap: 12px; }
+  .footer-links a { font-size: 0.75rem; }
+
+  /* Detail panel (tools page) */
+  .detail-panel { width: 100% !important; right: -100% !important; }
+  .detail-panel.open { right: 0 !important; }
+
+  /* Privacy page */
+  .privacy-content { padding: 0 16px; }
+  .privacy-content h1 { font-size: clamp(1.8rem,6vw,2.5rem); }
+}
+
+/* ---- 480px MOBILE ---- */
+@media (max-width: 480px) {
+  .hero { padding: 48px 14px 36px; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); letter-spacing: -1px; }
+  .hero-badge { font-size: 0.6rem; padding: 4px 10px; text-align: center; }
+  .hero-stats { gap: 14px; }
+  .stat-num { font-size: 1.4rem; }
+  .stat-label { font-size: 0.6rem; }
+  .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .tool-name { font-size: 1.05rem; }
+  .result-main, .name-text { font-size: 1.15rem; }
+  .nav-inner { height: 50px; }
+  .logo { font-size: 1.05rem; }
+  .nav-cta { padding: 6px 11px; font-size: 0.72rem; }
+  .form-card { padding: 18px 14px; }
+  .gen-btn { font-size: 0.95rem; border-radius: 10px; }
+  .free-banner { padding: 14px 16px; }
+  .free-banner-text { font-size: 0.95rem; }
+  .free-banner-badge { font-size: 0.72rem; padding: 6px 14px; }
+  .post-title { font-size: 1rem; }
+  .post-excerpt { font-size: 0.74rem; }
+  .testi-text { font-size: 0.8rem; }
+  .step-box { padding: 14px; gap: 10px; }
+  .step-num { font-size: 1.1rem; }
+  .color-card .color-preview { height: 70px; }
+  .names-table { font-size: 0.72rem; }
+  .names-table td, .names-table th { padding: 7px 8px; }
+  .checklist li { font-size: 0.8rem; }
+  .art-body p, .art-body li { font-size: 0.84rem; }
+  .schedule-table { display: none; }
+  .ad-slot { height: 50px !important; font-size: 0.55rem; }
+}
+
+/* ---- TOUCH HOVER STATES ---- */
+@media (hover: none) {
+  .tool-card:hover, .post-card:hover, .blog-card:hover,
+  .result-card:hover, .name-card:hover, .color-card:hover { transform: none; }
+  .btn-primary:hover, .gen-btn:hover { transform: none; }
+}
+
+
+
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+.logo:hover { opacity: 0.85; }
+
+/* Desktop nav links — ALWAYS visible on desktop */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-block !important;
+}
+.nav-l:hover { color: #ece9f8; background: #1a1a26; }
+.nav-l.active { color: #ece9f8; background: #1a1a26; }
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-left: 6px;
+  display: inline-block !important;
+  transition: background 0.15s;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile dropdown — hidden by default */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 14px;
+  gap: 3px;
+}
+.mobile-nav a {
+  color: #8888aa;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: block;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav .mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700;
+  margin-top: 8px;
+  text-align: center;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Tablet: 900px ── */
+@media (max-width: 900px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+}
+
+/* ── Mobile: 768px — switch to hamburger ── */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links { gap: 0; }
+  /* Hide ALL desktop links and CTA on mobile */
+  .nav-links .nav-l { display: none !important; }
+  .nav-links .nav-cta { display: none !important; }
+  /* Show hamburger */
+  .nav-hamburger { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+
+/* ═══════════════════════ UNIVERSAL NAV ═══════════════════════ */
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+  gap: 8px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+
+/* Desktop links wrapper */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+.nav-l:hover, .nav-l.active { color: #ece9f8; background: #1a1a26; }
+
+/* ── TOOLS DROPDOWN ── */
+.nav-dropdown {
+  position: relative;
+}
+.nav-dropdown-btn {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  background: none;
+  border: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn.active { color: #ece9f8; background: #1a1a26; }
+.nav-dropdown-btn .chevron {
+  font-size: 0.6rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.nav-dropdown.open .nav-dropdown-btn .chevron { transform: rotate(180deg); }
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #13131e;
+  border: 1px solid #2a2a3a;
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 230px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 200;
+}
+.nav-dropdown.open .nav-dropdown-menu { display: flex; }
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #aaa;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.dropdown-item:hover { background: #1e1e2e; color: #ece9f8; }
+.dropdown-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.di-lime { background: rgba(200,240,96,0.1); }
+.di-violet { background: rgba(139,127,255,0.1); }
+.di-teal { background: rgba(61,221,200,0.1); }
+.di-coral { background: rgba(255,124,92,0.1); }
+.dropdown-item-text strong { display: block; font-size: 0.8rem; color: #ddd; font-weight: 500; }
+.dropdown-item-text span { font-size: 0.7rem; color: #555; }
+
+.dropdown-divider { height: 1px; background: #252535; margin: 4px 0; }
+
+/* CTA */
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-block !important;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile menu */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 16px;
+  gap: 3px;
+}
+.mobile-nav a, .mobile-nav-section-title {
+  color: #888;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav-section-title {
+  color: #444 !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px 4px !important;
+  pointer-events: none;
+}
+.mobile-nav-divider { height: 1px; background: #1e1e2e; margin: 4px 0; }
+.mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700 !important;
+  margin-top: 8px;
+  justify-content: center !important;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+  .nav-dropdown-btn { font-size: 0.75rem; padding: 6px 8px; }
+}
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links .nav-l,
+  .nav-links .nav-cta,
+  .nav-links .nav-dropdown { display: none !important; }
+  .nav-hamburger { display: flex; }
+}
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+</style>
+
+  <!-- SEO: Canonical + Open Graph -->
+  <link rel="canonical" href="https://www.biznamecraft.com/biznamecraft-blog2.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brand Colors, Naming Psychology & SEO Guides — BizNameCraft Blog">
+  <meta property="og:description" content="Free guides on brand color psychology, startup branding checklist, naming science, and beginner SEO. Everything a founder needs to build a brand.">
+  <meta property="og:url" content="https://www.biznamecraft.com/biznamecraft-blog2.html">
+  <meta property="og:site_name" content="BizNameCraft">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brand Colors, Naming Psychology & SEO Guides — BizNameCraft Blog">
+  <meta name="twitter:description" content="Free guides on brand color psychology, startup branding checklist, naming science, and beginner SEO. Everything a founder needs to build a brand.">
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "BizNameCraft Blog — More Guides",
+  "description": "Advanced guides on brand colors, naming psychology, startup branding, and SEO for entrepreneurs",
+  "url": "https://www.biznamecraft.com/biznamecraft-blog2.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "BizNameCraft",
+    "url": "https://www.biznamecraft.com"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="top-ad">
+  <div class="ad-slot" style="width:728px;max-width:100%;height:90px;">AdSense 728×90 — Replace with your code</div>
+</div>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">BizName<span>Craft</span></a>
+    <div class="nav-links">
+      <a class="nav-l" href="index.html">Home</a>
+
+      <!-- Tools Dropdown -->
+      <div class="nav-dropdown" id="toolsDropdown">
+        <button class="nav-dropdown-btn" onclick="toggleDropdown()" aria-expanded="false">
+          🛠️ Tools <span class="chevron">▼</span>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a class="dropdown-item" href="biznamecraft-index.html">
+            <div class="dropdown-icon di-lime">🏷️</div>
+            <div class="dropdown-item-text"><strong>Business Name Generator</strong><span>AI names for your brand</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#slogans">
+            <div class="dropdown-icon di-violet">✨</div>
+            <div class="dropdown-item-text"><strong>Slogan & Tagline Generator</strong><span>Memorable brand lines</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#domains">
+            <div class="dropdown-icon di-teal">🌐</div>
+            <div class="dropdown-item-text"><strong>Domain Name Generator</strong><span>Find your perfect .com</span></div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="biznamecraft-colors.html">
+            <div class="dropdown-icon di-coral">🎨</div>
+            <div class="dropdown-item-text"><strong>Color Palette Generator</strong><span>Professional brand colors</span></div>
+          </a>
+        </div>
+      </div>
+
+      <a class="nav-l active" href="biznamecraft-blog.html">Blog</a>
+      <a class="nav-l" href="about.html">About</a>
+      <a class="nav-l" href="privacy-policy.html">Privacy</a>
+      <a class="nav-cta" href="biznamecraft-index.html">🎁 Try Free</a>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-section-title">🛠️ Tools</div>
+    <a href="biznamecraft-index.html">🏷️ Business Name Generator</a>
+    <a href="biznamecraft-index.html#slogans">✨ Slogan & Tagline Generator</a>
+    <a href="biznamecraft-index.html#domains">🌐 Domain Name Generator</a>
+    <a href="biznamecraft-colors.html">🎨 Color Palette Generator</a>
+    <div class="mobile-nav-divider"></div>
+    <a href="biznamecraft-blog.html">📝 Blog</a>
+    <a href="about.html">👋 About</a>
+    <a href="privacy-policy.html">🔒 Privacy</a>
+    <a class="mobile-cta" href="biznamecraft-index.html">🎁 Try Free — No Sign-up</a>
+  </div>
+</nav>
+
+<div class="page">
+<div id="blog-index">
+  <div class="blog-hero">
+    <h1>More brand &amp; color guides</h1>
+    <p>Deep dives into brand colors, startup branding, naming psychology, and getting found on Google.</p>
+  </div>
+
+  <div class="posts-grid">
+    <a class="post-card" onclick="show('a1');return false;" href="#">
+      <div class="post-cat color">Brand Colors</div>
+      <div class="post-title">How to Choose Brand Colors That Actually Work</div>
+      <div class="post-excerpt">The psychology of color in branding — and a step-by-step system for picking a palette you'll love for years.</div>
+      <div class="post-meta">7 min read</div>
+    </a>
+    <a class="post-card" onclick="show('a2');return false;" href="#">
+      <div class="post-cat branding">Branding</div>
+      <div class="post-title">The Complete Startup Branding Checklist (Free Template)</div>
+      <div class="post-excerpt">Every brand asset you need to launch — and in what order to create them. From name to full identity.</div>
+      <div class="post-meta">6 min read</div>
+    </a>
+    <a class="post-card" onclick="show('a3');return false;" href="#">
+      <div class="post-cat naming">Naming Psychology</div>
+      <div class="post-title">Why Some Business Names Are Impossible to Forget</div>
+      <div class="post-excerpt">The cognitive science behind sticky names — and how to apply it when naming your own business.</div>
+      <div class="post-meta">5 min read</div>
+    </a>
+    <a class="post-card" onclick="show('a4');return false;" href="#">
+      <div class="post-cat seo">SEO & Traffic</div>
+      <div class="post-title">How to Get Your New Business Website Found on Google</div>
+      <div class="post-excerpt">Practical, beginner-friendly SEO steps for new business owners — no technical background needed.</div>
+      <div class="post-meta">8 min read</div>
+    </a>
+  </div>
+
+  <div class="ad-mid">
+    <div class="ad-slot" style="width:468px;max-width:100%;height:60px;">AdSense 468×60 — Replace with your code</div>
+  </div>
+</div>
+
+<!-- ===== ARTICLE 1: BRAND COLORS ===== -->
+<div class="article" id="a1">
+  <button class="art-back" onclick="showIdx()">← Back to Blog</button>
+  <div class="art-cat" style="color:var(--coral)">Brand Colors</div>
+  <h1>How to Choose Brand Colors That Actually Work</h1>
+  <div class="art-meta">7 min read · Brand Design</div>
+  <div class="art-body">
+    <p>Color is one of the most powerful — and most misunderstood — elements of a brand. Done well, it builds instant recognition, triggers emotion, and communicates your brand's personality before a word is read. Done poorly, it looks like an accident.</p>
+    <p>Here's how to choose brand colors strategically, not randomly.</p>
+
+    <h2>Why color matters more than you think</h2>
+    <p>Studies consistently show that color increases brand recognition by up to 80%. Think about brands you recognize instantly from color alone — the red of Coca-Cola, the orange of Harley-Davidson, the green of Starbucks. That recognition didn't happen by accident. It was built through consistent, intentional color use over time.</p>
+    <p>For a new business, your color palette is one of the fastest ways to signal your brand personality before anyone reads a word of copy.</p>
+
+    <h2>Color psychology basics</h2>
+    <p>Colors carry cultural and psychological associations. While these aren't universal (they vary by culture), here are the most widely shared associations in Western markets:</p>
+    <ul>
+      <li><strong>Blue:</strong> Trust, stability, professionalism. Dominant in finance, tech, healthcare.</li>
+      <li><strong>Green:</strong> Nature, health, growth, money. Works for wellness, finance, sustainability.</li>
+      <li><strong>Red:</strong> Energy, urgency, passion. Used in food, retail, entertainment.</li>
+      <li><strong>Yellow/Orange:</strong> Warmth, optimism, creativity. Approachable and energetic.</li>
+      <li><strong>Purple:</strong> Luxury, creativity, wisdom. Works for beauty, premium products.</li>
+      <li><strong>Black:</strong> Sophistication, luxury, authority. Premium and minimal brands.</li>
+      <li><strong>White:</strong> Clarity, simplicity, purity. Pairs with everything.</li>
+    </ul>
+
+    <h2>The 60-30-10 rule</h2>
+    <p>This is the most reliable formula for using brand colors effectively. Allocate your palette like this: <strong>60% dominant color</strong> (usually a neutral — background, large sections), <strong>30% secondary color</strong> (headings, key UI elements), and <strong>10% accent color</strong> (buttons, highlights, CTAs).</p>
+    <p>The accent color does the most work. It's the color that draws the eye and prompts action. Use it sparingly so it retains its power.</p>
+
+    <h2>Building your palette step by step</h2>
+    <h3>Step 1: Start with one hero color</h3>
+    <p>Pick the color that most closely represents your brand's core personality. This becomes your primary color. Don't choose it randomly — consider your industry, your target audience, and the emotional tone you want to set.</p>
+    <h3>Step 2: Build around it with contrast and harmony</h3>
+    <p>Use a color wheel to find complementary colors (opposite), analogous colors (adjacent), or triadic colors (equal spacing). Complementary pairs create high contrast and energy. Analogous palettes feel cohesive and calm.</p>
+    <h3>Step 3: Add neutrals</h3>
+    <p>Every palette needs at least one neutral — a background color and a text color. These are usually the most-used colors in your entire brand, yet often get the least attention. A warm off-white feels different from a cool light gray. Choose intentionally.</p>
+    <h3>Step 4: Test for accessibility</h3>
+    <p>Check that your text colors have sufficient contrast against your background colors. Use the WebAIM Contrast Checker (webaim.org/resources/contrastchecker) to ensure you meet WCAG AA standards. This isn't just good practice — it affects SEO and usability.</p>
+
+    <div class="tip-box"><strong>Pro tip:</strong> Before finalizing, look at your palette on a phone screen in daylight and on a laptop in a dark room. Colors look dramatically different across screens and lighting conditions.</div>
+
+    <h2>Common color mistakes to avoid</h2>
+    <ul>
+      <li>Using too many colors — stick to 3-5 max</li>
+      <li>Copying a competitor's palette (you'll always be second)</li>
+      <li>Choosing based on personal preference over brand strategy</li>
+      <li>Ignoring how colors look on different screen types</li>
+      <li>Not defining where each color is used — creating inconsistency</li>
+    </ul>
+
+    <div class="art-cta">
+      <h3>Generate your brand palette in seconds</h3>
+      <p>Describe your business and our AI creates a complete professional palette with hex codes and CSS variables.</p>
+      <a href="biznamecraft-colors.html">Try the Color Generator →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ARTICLE 2: BRANDING CHECKLIST ===== -->
+<div class="article" id="a2">
+  <button class="art-back" onclick="showIdx()">← Back to Blog</button>
+  <div class="art-cat" style="color:var(--teal)">Branding</div>
+  <h1>The Complete Startup Branding Checklist</h1>
+  <div class="art-meta">6 min read · Brand Strategy</div>
+  <div class="art-body">
+    <p>Building a brand from scratch can feel overwhelming. What do you actually need? In what order? This checklist gives you the complete picture — every brand asset, prioritized by what matters most at launch.</p>
+
+    <h2>Phase 1: Foundation (Before you launch)</h2>
+    <p>These are the non-negotiables. You cannot go to market without them.</p>
+    <ul>
+      <li><strong>✅ Business name</strong> — Memorable, available, trademarkable</li>
+      <li><strong>✅ Domain name</strong> — .com preferred, but .io/.co work for tech</li>
+      <li><strong>✅ Primary color palette</strong> — At minimum: primary, secondary, accent, background, text</li>
+      <li><strong>✅ Brand fonts</strong> — One display font + one body font is enough</li>
+      <li><strong>✅ Logo (basic)</strong> — Even a text-only wordmark works to start</li>
+      <li><strong>✅ Tagline/slogan</strong> — One sentence that captures your value prop</li>
+      <li><strong>✅ Social handles</strong> — Secure your @name on Instagram, X, LinkedIn</li>
+    </ul>
+
+    <h2>Phase 2: Core Identity (First 30 days)</h2>
+    <p>Once you're live, build out the assets you need to communicate and sell.</p>
+    <ul>
+      <li><strong>Brand voice guide</strong> — 3-5 adjectives that describe how you write and speak</li>
+      <li><strong>Elevator pitch</strong> — One sentence explaining what you do and for whom</li>
+      <li><strong>Business card / email signature</strong> — Even if digital-only, have a template</li>
+      <li><strong>Social media templates</strong> — Consistent post designs for your main platform</li>
+      <li><strong>Website (basic)</strong> — Homepage, about, and contact at minimum</li>
+    </ul>
+
+    <h2>Phase 3: Full Brand System (3-6 months)</h2>
+    <p>As your business grows, build the assets that create true consistency.</p>
+    <ul>
+      <li><strong>Full logo suite</strong> — Primary, secondary, icon-only, light/dark versions</li>
+      <li><strong>Brand style guide</strong> — Document all colors, fonts, logo rules, do's/don'ts</li>
+      <li><strong>Photography style</strong> — Guidelines for any photos used in marketing</li>
+      <li><strong>Pitch deck template</strong> — Branded presentation for partners/investors</li>
+      <li><strong>Email template</strong> — Newsletter or transactional email design</li>
+    </ul>
+
+    <div class="tip-box"><strong>The rule of 3:</strong> You only truly need 3 things to launch with confidence — a clear name, a consistent color, and a simple logo. Everything else can be refined later. Perfection at launch is the enemy of momentum.</div>
+
+    <h2>What order should you build in?</h2>
+    <p>Name → Domain → Color palette → Basic logo → Tagline → Website → Social. This is the right order because each step informs the next. Don't design a logo before you have your colors. Don't build a website before you have your logo.</p>
+
+    <div class="art-cta">
+      <h3>Start with your name and slogan</h3>
+      <p>Use BizNameCraft to generate your name, tagline, domain, and color palette — all free.</p>
+      <a href="biznamecraft-index.html">Start Building →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ARTICLE 3: NAMING PSYCHOLOGY ===== -->
+<div class="article" id="a3">
+  <button class="art-back" onclick="showIdx()">← Back to Blog</button>
+  <div class="art-cat" style="color:var(--violet)">Naming Psychology</div>
+  <h1>Why Some Business Names Are Impossible to Forget</h1>
+  <div class="art-meta">5 min read · Naming & Psychology</div>
+  <div class="art-body">
+    <p>Some names stick instantly. Others vanish the moment you stop looking at them. The difference isn't luck — it's cognitive science. Here's what makes certain names unforgettable, and how to apply it when naming your own business.</p>
+
+    <h2>The phonetic principle: sound matters</h2>
+    <p>Words that are easy to say tend to feel easier to trust. This is called "processing fluency" — our brains associate ease of processing with safety and familiarity. Names with simple consonant-vowel patterns (like "Google," "Apple," or "Nike") are naturally easier to process and remember.</p>
+    <p>Hard-to-pronounce names create cognitive friction. That friction doesn't feel good — and people unconsciously associate that discomfort with the brand itself.</p>
+
+    <h2>The distinctiveness effect</h2>
+    <p>Our brains are wired to remember things that stand out. In a list of ordinary words, an unusual one is remembered far more often — this is called the Von Restorff effect. A name like "Slack" stands out in the world of productivity software names like "ProWorkflow" and "TaskManager Pro." Its very ordinariness in English, combined with its odd application to software, made it memorable.</p>
+
+    <h2>Shorter is stickier</h2>
+    <p>Working memory can only hold about 7 items at once. Every syllable is a cognitive load. Names with 1-3 syllables are retained dramatically better than longer names. This is why so many successful brands have short names: Zoom, Stripe, Slack, Lyft, Uber, Snap.</p>
+    <p>If your name is longer than 4 syllables, it's working against memory.</p>
+
+    <h2>Meaning anchoring</h2>
+    <p>When a word already carries associations, a brand can borrow that meaning for free. "Amazon" borrowed the associations of vastness and abundance. "Apple" borrowed simplicity, humanity, and a hint of knowledge. "Virgin" borrowed rule-breaking and irreverence. The existing meaning gives the brand a head start — customers don't have to be taught what the brand stands for from scratch.</p>
+
+    <div class="tip-box"><strong>Test your name:</strong> Say it to 10 people. Ask each one to repeat it back to you in 5 minutes without looking. If fewer than 8 out of 10 remember it correctly, reconsider. Memory is the ultimate test of a name.</div>
+
+    <h2>The mouth-feel test</h2>
+    <p>Copywriters call this "mouth-feel" — how a word physically feels to say. Words with hard consonants (K, T, P, B) feel bold and assertive. Soft consonants (S, M, L, N) feel calm and friendly. This isn't coincidence — "Kodak" was specifically designed to use strong consonants at both ends. Consider what feeling you want your name to evoke, and choose sounds accordingly.</p>
+
+    <div class="art-cta">
+      <h3>Generate names built to be remembered</h3>
+      <p>Our AI applies naming science to generate memorable, distinctive business names for your brand.</p>
+      <a href="biznamecraft-index.html">Generate Names Free →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ARTICLE 4: SEO ===== -->
+<div class="article" id="a4">
+  <button class="art-back" onclick="showIdx()">← Back to Blog</button>
+  <div class="art-cat" style="color:var(--accent)">SEO & Traffic</div>
+  <h1>How to Get Your New Business Website Found on Google</h1>
+  <div class="art-meta">8 min read · SEO for Beginners</div>
+  <div class="art-body">
+    <p>You've built your website. Now nobody can find it. This is the most common frustration for new business owners — and it's entirely fixable. Here's a beginner-friendly roadmap to getting found on Google, without needing to hire an agency or learn to code.</p>
+
+    <h2>How Google decides who to show</h2>
+    <p>Google ranks pages based on two main factors: <strong>relevance</strong> (does this page answer the search?) and <strong>authority</strong> (do other sites trust and link to this page?). As a new site, you start with zero authority — so your best early strategy is winning on relevance by targeting searches that bigger sites ignore.</p>
+
+    <h2>Step 1: Claim your Google Business Profile (free)</h2>
+    <p>If you serve local customers at all, this is the single most important thing you can do. Go to business.google.com, claim your profile, and fill in every field. Add photos, your hours, your services. This is how you show up in Google Maps and the local pack — the box of businesses shown at the top of local searches.</p>
+
+    <h2>Step 2: Target long-tail keywords</h2>
+    <p>New sites cannot compete for short, high-volume keywords like "business name generator" or "marketing agency." Instead, target <strong>long-tail keywords</strong> — specific, 4-6 word phrases with lower competition. "Free business name generator for startups" is a long-tail keyword. So is "how to name a tech startup in 2024."</p>
+    <p>Write one blog post or page targeting each long-tail keyword. Over time, these add up to significant traffic.</p>
+
+    <h2>Step 3: Write genuinely helpful content</h2>
+    <p>Google's algorithm is getting better every year at identifying truly useful content vs. content written to game the system. The best SEO strategy in 2024 is to answer questions your customers actually ask, in depth, better than any other page. Use Google's "People Also Ask" boxes for topic ideas.</p>
+
+    <h2>Step 4: Optimize your pages (basic on-page SEO)</h2>
+    <p>For each page, make sure: the main keyword appears in the page title, the H1 heading, and naturally in the first paragraph. Write a meta description (under 160 characters) that makes people want to click. Add descriptive alt text to all images. Make sure your pages load fast on mobile.</p>
+
+    <h2>Step 5: Get your first backlinks</h2>
+    <p>Links from other websites to yours are votes of authority. For a new business, start here: submit to free directories in your industry, list on Google Business Profile, get listed on Yelp and similar sites. Ask partners or suppliers to link to you. Write a guest post for a blog in your industry.</p>
+
+    <div class="tip-box"><strong>Realistic timeline:</strong> SEO takes time. Most new sites see meaningful organic traffic after 3-6 months of consistent effort. The best time to start was yesterday. The second best time is today.</div>
+
+    <h2>Step 6: Submit to Google Search Console (free)</h2>
+    <p>Go to search.google.com/search-console and add your site. Submit your sitemap. This tells Google your site exists and shows you which keywords you're already ranking for — and where you're close to the first page.</p>
+
+    <h2>Quick wins checklist</h2>
+    <ul>
+      <li>✅ Google Business Profile claimed and complete</li>
+      <li>✅ Website loads in under 3 seconds on mobile</li>
+      <li>✅ Every page has a unique title and meta description</li>
+      <li>✅ Published at least 5 helpful blog posts targeting long-tail keywords</li>
+      <li>✅ Site submitted to Google Search Console</li>
+      <li>✅ Listed in 3+ relevant directories</li>
+    </ul>
+
+    <div class="art-cta">
+      <h3>Start with a brand that ranks</h3>
+      <p>A clear brand name and consistent identity makes SEO easier. Build yours free with BizNameCraft.</p>
+      <a href="biznamecraft-index.html">Build Your Brand →</a>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;justify-content:center;margin-top:48px;">
+  <div class="ad-slot" style="width:300px;height:250px;">AdSense 300×250 — Replace with your code</div>
+</div>
+
+</div><!-- end .page -->
+
+<script>
+function show(id) {
+  document.getElementById('blog-index').style.display='none';
+  document.querySelectorAll('.article').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showIdx() {
+  document.getElementById('blog-index').style.display='block';
+  document.querySelectorAll('.article').forEach(a=>a.classList.remove('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+
+<script>
+// ── Dropdown ──
+function toggleDropdown() {
+  const dd = document.getElementById('toolsDropdown');
+  dd.classList.toggle('open');
+  document.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', dd.classList.contains('open'));
+}
+document.addEventListener('click', function(e) {
+  const dd = document.getElementById('toolsDropdown');
+  if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+});
+// ── Mobile menu ──
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.mobile-nav a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('mobileNav').classList.remove('open');
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# robots.txt for BizNameCraft.com
+# Generated: 2026-02-27
+
+# Allow all search engines to crawl everything
+User-agent: *
+Allow: /
+
+# Block any admin or private paths (add as needed)
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+
+# Sitemap location — critical for Google indexing
+Sitemap: https://www.biznamecraft.com/sitemap.xml
+
+# Crawl-delay for polite crawling (optional)
+Crawl-delay: 1

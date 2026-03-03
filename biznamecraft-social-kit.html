@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizNameCraft — Social Media Launch Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080d;--s1:#111118;--s2:#1a1a24;--border:#222232;--text:#f0eeff;--muted:#6a6882;--lime:#c8f060;--violet:#8b7fff;--coral:#ff7c5c;--pink:#ff6eb4;--teal:#3dddc8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;padding:40px 20px 80px;}
+body::before{content:'';position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(139,127,255,0.08),transparent 70%);pointer-events:none;}
+
+header{text-align:center;max-width:700px;margin:0 auto 56px;}
+.eyebrow{display:inline-block;font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(200,240,96,0.2);padding:5px 14px;border-radius:999px;margin-bottom:16px;}
+header h1{font-family:'Fraunces',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;letter-spacing:-1.5px;line-height:1.05;}
+header h1 em{font-style:italic;color:var(--lime);}
+header p{color:var(--muted);font-size:0.88rem;margin-top:12px;line-height:1.7;}
+
+.section{max-width:860px;margin:0 auto 56px;}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.platform-badge{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;padding:5px 14px;border-radius:999px;font-weight:600;}
+.platform-badge.ig{background:rgba(255,110,180,0.12);color:var(--pink);border:1px solid rgba(255,110,180,0.25);}
+.platform-badge.li{background:rgba(61,221,200,0.1);color:var(--teal);border:1px solid rgba(61,221,200,0.2);}
+.section-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;}
+.section-sub{font-size:0.78rem;color:var(--muted);margin-top:2px;}
+
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;}
+@media(max-width:600px){.posts-grid{grid-template-columns:1fr;}}
+
+.post-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.2s;}
+.post-card:hover{border-color:#333;transform:translateY(-2px);}
+.post-top{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.post-type{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);}
+.post-goal{font-size:0.65rem;padding:3px 9px;border-radius:999px;}
+.post-goal.awareness{background:rgba(200,240,96,0.1);color:var(--lime);}
+.post-goal.engagement{background:rgba(139,127,255,0.1);color:var(--violet);}
+.post-goal.traffic{background:rgba(255,124,92,0.1);color:var(--coral);}
+.post-goal.launch{background:rgba(255,110,180,0.1);color:var(--pink);}
+
+.post-body{padding:18px 20px;}
+.post-text{font-size:0.83rem;color:#ccc;line-height:1.8;white-space:pre-wrap;word-break:break-word;}
+.post-hashtags{margin-top:12px;font-size:0.78rem;color:var(--violet);line-height:1.7;}
+
+.post-actions{padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.copy-btn{background:var(--s2);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.7rem;padding:6px 14px;border-radius:7px;cursor:pointer;transition:all 0.15s;flex:1;}
+.copy-btn:hover{border-color:var(--lime);color:var(--lime);}
+.copy-btn.copied{border-color:var(--lime);color:var(--lime);background:rgba(200,240,96,0.05);}
+
+.tips-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--lime);border-radius:12px;padding:20px 22px;margin-top:24px;}
+.tips-box h3{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--lime);margin-bottom:12px;}
+.tips-box ul{list-style:none;padding:0;}
+.tips-box li{font-size:0.8rem;color:#aaa;padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;line-height:1.5;}
+.tips-box li:last-child{border-bottom:none;}
+.tips-box li::before{content:'→';color:var(--lime);flex-shrink:0;}
+
+.schedule-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:0.8rem;}
+.schedule-table th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);font-size:0.67rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:400;}
+.schedule-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:#ccc;vertical-align:top;}
+.schedule-table tr:last-child td{border-bottom:none;}
+.day-badge{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:0.68rem;color:var(--muted);display:inline-block;}
+.type-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--lime);color:#08080d;font-size:0.78rem;font-weight:600;padding:9px 20px;border-radius:999px;transition:transform 0.3s;z-index:999;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ============================================
+   MOBILE OPTIMIZATION — Full Responsive Suite
+   ============================================ */
+
+/* Base mobile resets */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; height: auto; }
+table { width: 100%; overflow-x: auto; display: block; }
+
+/* Touch-friendly buttons & links */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+button { min-height: 44px; }
+
+/* ---- 768px TABLET ---- */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.15rem; }
+  .nav-links 
+  .nav-cta { font-size: 0.75rem; padding: 7px 13px; }
+
+  /* Hero */
+  .hero { padding: 60px 16px 48px; }
+  .hero h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); letter-spacing: -1.5px; }
+  .hero-sub { font-size: 0.92rem; }
+  .hero-actions { flex-direction: column; align-items: center; gap: 10px; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 340px; text-align: center; padding: 14px 20px; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .stat-num { font-size: 1.6rem; }
+  .free-strip { padding: 10px 14px; border-radius: 12px; gap: 6px; }
+  .free-item { font-size: 0.7rem; padding: 0 8px; }
+  .free-divider { display: none; }
+
+  /* Sections */
+  .section { padding: 48px 16px; }
+  .section-title { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+  .how-section { padding: 48px 16px; }
+  .steps { grid-template-columns: 1fr; gap: 24px; }
+  .tools-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tool-card { padding: 22px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .related-grid { grid-template-columns: 1fr; }
+  .faq-q { font-size: 0.85rem; padding: 15px 16px; }
+  .faq-a { padding: 0 16px 14px; }
+  .cta-section { padding: 64px 16px; }
+  .ad-center { padding: 0 8px; }
+  .ad-slot.ad-leaderboard, .ad-leaderboard { width: 100% !important; height: 60px !important; }
+
+  /* Form */
+  .form-wrap { padding: 0 14px; }
+  .form-card { padding: 22px 18px; border-radius: 16px; }
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .gen-btn { font-size: 1rem; padding: 14px; }
+  input, select, textarea { font-size: 16px !important; } /* prevent zoom on iOS */
+
+  /* Results */
+  .results-grid, .names-grid, .colors-grid { grid-template-columns: 1fr; }
+  .palette-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .export-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .swatches-row { height: 80px; }
+
+  /* Blog */
+  .blog-hero h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+  .posts-grid { grid-template-columns: 1fr; }
+  .post-card { padding: 20px; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .article h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .art-body h2 { font-size: 1.2rem; }
+  .vol-links { gap: 6px; }
+  .vol-link { font-size: 0.7rem; padding: 6px 11px; }
+
+  /* Social kit */
+  .posts-grid { grid-template-columns: 1fr; }
+  .schedule-table { font-size: 0.72rem; }
+  .schedule-table td, .schedule-table th { padding: 8px 10px; }
+
+  /* Footer */
+  .footer-links { gap: 12px; }
+  .footer-links a { font-size: 0.75rem; }
+
+  /* Detail panel (tools page) */
+  .detail-panel { width: 100% !important; right: -100% !important; }
+  .detail-panel.open { right: 0 !important; }
+
+  /* Privacy page */
+  .privacy-content { padding: 0 16px; }
+  .privacy-content h1 { font-size: clamp(1.8rem,6vw,2.5rem); }
+}
+
+/* ---- 480px MOBILE ---- */
+@media (max-width: 480px) {
+  .hero { padding: 48px 14px 36px; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); letter-spacing: -1px; }
+  .hero-badge { font-size: 0.6rem; padding: 4px 10px; text-align: center; }
+  .hero-stats { gap: 14px; }
+  .stat-num { font-size: 1.4rem; }
+  .stat-label { font-size: 0.6rem; }
+  .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .tool-name { font-size: 1.05rem; }
+  .result-main, .name-text { font-size: 1.15rem; }
+  .nav-inner { height: 50px; }
+  .logo { font-size: 1.05rem; }
+  .nav-cta { padding: 6px 11px; font-size: 0.72rem; }
+  .form-card { padding: 18px 14px; }
+  .gen-btn { font-size: 0.95rem; border-radius: 10px; }
+  .free-banner { padding: 14px 16px; }
+  .free-banner-text { font-size: 0.95rem; }
+  .free-banner-badge { font-size: 0.72rem; padding: 6px 14px; }
+  .post-title { font-size: 1rem; }
+  .post-excerpt { font-size: 0.74rem; }
+  .testi-text { font-size: 0.8rem; }
+  .step-box { padding: 14px; gap: 10px; }
+  .step-num { font-size: 1.1rem; }
+  .color-card .color-preview { height: 70px; }
+  .names-table { font-size: 0.72rem; }
+  .names-table td, .names-table th { padding: 7px 8px; }
+  .checklist li { font-size: 0.8rem; }
+  .art-body p, .art-body li { font-size: 0.84rem; }
+  .schedule-table { display: none; }
+  .ad-slot { height: 50px !important; font-size: 0.55rem; }
+}
+
+/* ---- TOUCH HOVER STATES ---- */
+@media (hover: none) {
+  .tool-card:hover, .post-card:hover, .blog-card:hover,
+  .result-card:hover, .name-card:hover, .color-card:hover { transform: none; }
+  .btn-primary:hover, .gen-btn:hover { transform: none; }
+}
+
+
+
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+.logo:hover { opacity: 0.85; }
+
+/* Desktop nav links — ALWAYS visible on desktop */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-block !important;
+}
+.nav-l:hover { color: #ece9f8; background: #1a1a26; }
+.nav-l.active { color: #ece9f8; background: #1a1a26; }
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-left: 6px;
+  display: inline-block !important;
+  transition: background 0.15s;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile dropdown — hidden by default */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 14px;
+  gap: 3px;
+}
+.mobile-nav a {
+  color: #8888aa;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: block;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav .mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700;
+  margin-top: 8px;
+  text-align: center;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Tablet: 900px ── */
+@media (max-width: 900px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+}
+
+/* ── Mobile: 768px — switch to hamburger ── */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links { gap: 0; }
+  /* Hide ALL desktop links and CTA on mobile */
+  .nav-links .nav-l { display: none !important; }
+  .nav-links .nav-cta { display: none !important; }
+  /* Show hamburger */
+  .nav-hamburger { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+
+/* ═══════════════════════ UNIVERSAL NAV ═══════════════════════ */
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+  gap: 8px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+
+/* Desktop links wrapper */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+.nav-l:hover, .nav-l.active { color: #ece9f8; background: #1a1a26; }
+
+/* ── TOOLS DROPDOWN ── */
+.nav-dropdown {
+  position: relative;
+}
+.nav-dropdown-btn {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  background: none;
+  border: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn.active { color: #ece9f8; background: #1a1a26; }
+.nav-dropdown-btn .chevron {
+  font-size: 0.6rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.nav-dropdown.open .nav-dropdown-btn .chevron { transform: rotate(180deg); }
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #13131e;
+  border: 1px solid #2a2a3a;
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 230px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 200;
+}
+.nav-dropdown.open .nav-dropdown-menu { display: flex; }
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #aaa;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.dropdown-item:hover { background: #1e1e2e; color: #ece9f8; }
+.dropdown-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.di-lime { background: rgba(200,240,96,0.1); }
+.di-violet { background: rgba(139,127,255,0.1); }
+.di-teal { background: rgba(61,221,200,0.1); }
+.di-coral { background: rgba(255,124,92,0.1); }
+.dropdown-item-text strong { display: block; font-size: 0.8rem; color: #ddd; font-weight: 500; }
+.dropdown-item-text span { font-size: 0.7rem; color: #555; }
+
+.dropdown-divider { height: 1px; background: #252535; margin: 4px 0; }
+
+/* CTA */
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-block !important;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile menu */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 16px;
+  gap: 3px;
+}
+.mobile-nav a, .mobile-nav-section-title {
+  color: #888;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav-section-title {
+  color: #444 !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px 4px !important;
+  pointer-events: none;
+}
+.mobile-nav-divider { height: 1px; background: #1e1e2e; margin: 4px 0; }
+.mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700 !important;
+  margin-top: 8px;
+  justify-content: center !important;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+  .nav-dropdown-btn { font-size: 0.75rem; padding: 6px 8px; }
+}
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links .nav-l,
+  .nav-links .nav-cta,
+  .nav-links .nav-dropdown { display: none !important; }
+  .nav-hamburger { display: flex; }
+}
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">BizName<span>Craft</span></a>
+    <div class="nav-links">
+      <a class="nav-l" href="index.html">Home</a>
+
+      <!-- Tools Dropdown -->
+      <div class="nav-dropdown" id="toolsDropdown">
+        <button class="nav-dropdown-btn" onclick="toggleDropdown()" aria-expanded="false">
+          🛠️ Tools <span class="chevron">▼</span>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a class="dropdown-item" href="biznamecraft-index.html">
+            <div class="dropdown-icon di-lime">🏷️</div>
+            <div class="dropdown-item-text"><strong>Business Name Generator</strong><span>AI names for your brand</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#slogans">
+            <div class="dropdown-icon di-violet">✨</div>
+            <div class="dropdown-item-text"><strong>Slogan & Tagline Generator</strong><span>Memorable brand lines</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#domains">
+            <div class="dropdown-icon di-teal">🌐</div>
+            <div class="dropdown-item-text"><strong>Domain Name Generator</strong><span>Find your perfect .com</span></div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="biznamecraft-colors.html">
+            <div class="dropdown-icon di-coral">🎨</div>
+            <div class="dropdown-item-text"><strong>Color Palette Generator</strong><span>Professional brand colors</span></div>
+          </a>
+        </div>
+      </div>
+
+      <a class="nav-l" href="biznamecraft-blog.html">Blog</a>
+      <a class="nav-l" href="about.html">About</a>
+      <a class="nav-l" href="privacy-policy.html">Privacy</a>
+      <a class="nav-cta" href="biznamecraft-index.html">🎁 Try Free</a>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-section-title">🛠️ Tools</div>
+    <a href="biznamecraft-index.html">🏷️ Business Name Generator</a>
+    <a href="biznamecraft-index.html#slogans">✨ Slogan & Tagline Generator</a>
+    <a href="biznamecraft-index.html#domains">🌐 Domain Name Generator</a>
+    <a href="biznamecraft-colors.html">🎨 Color Palette Generator</a>
+    <div class="mobile-nav-divider"></div>
+    <a href="biznamecraft-blog.html">📝 Blog</a>
+    <a href="about.html">👋 About</a>
+    <a href="privacy-policy.html">🔒 Privacy</a>
+    <a class="mobile-cta" href="biznamecraft-index.html">🎁 Try Free — No Sign-up</a>
+  </div>
+</nav>
+
+<header>
+  <div class="eyebrow">Launch Kit</div>
+  <h1>BizNameCraft<br><em>Social Media Kit</em></h1>
+  <p>Ready-to-post Instagram captions + LinkedIn posts for your launch. Click any post to copy instantly.</p>
+</header>
+
+<!-- ===== INSTAGRAM ===== -->
+<div class="section">
+  <div class="section-header">
+    <span class="platform-badge ig">📸 Instagram</span>
+    <div>
+      <div class="section-title">Instagram Captions</div>
+      <div class="section-sub">5 posts — mix of launch, value, and engagement</div>
+    </div>
+  </div>
+
+  <div class="posts-grid" id="ig-posts"></div>
+
+  <div class="tips-box">
+    <h3>📸 Instagram Tips for BizNameCraft</h3>
+    <ul>
+      <li>Post at 9am or 7pm in your target timezone — these get 30% more reach</li>
+      <li>Use all 30 hashtags — mix big (#businessname 500k+) and niche (#startupnaming 10k)</li>
+      <li>Add a link-in-bio tool like Linktree pointing to biznamecraft.com</li>
+      <li>Reply to every comment in the first hour — it boosts the algorithm</li>
+      <li>Repost as a Story immediately after posting with a "New Post" sticker</li>
+      <li>Create a Reel showing the tool in action — video gets 3x the reach of images</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== LINKEDIN ===== -->
+<div class="section">
+  <div class="section-header">
+    <span class="platform-badge li">💼 LinkedIn</span>
+    <div>
+      <div class="section-title">LinkedIn Posts</div>
+      <div class="section-sub">5 posts — thought leadership + product launch</div>
+    </div>
+  </div>
+
+  <div class="posts-grid" id="li-posts"></div>
+
+  <div class="tips-box">
+    <h3>💼 LinkedIn Tips for BizNameCraft</h3>
+    <ul>
+      <li>Post Tuesday–Thursday between 8–10am — highest B2B engagement window</li>
+      <li>First line is everything — it shows before "see more". Make it a hook, not a greeting</li>
+      <li>Use line breaks liberally — wall of text gets scrolled past</li>
+      <li>Tag 2-3 relevant people (startup communities, entrepreneur accounts) to boost reach</li>
+      <li>End every post with a question to drive comments</li>
+      <li>Respond to every comment within 2 hours — LinkedIn rewards early engagement heavily</li>
+    </ul>
+  </div>
+</div>
+
+<!-- POSTING SCHEDULE -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">📅 Suggested Posting Schedule</div>
+      <div class="section-sub">First 2 weeks after launch</div>
+    </div>
+  </div>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Platform</th>
+        <th>Post Type</th>
+        <th>Goal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="day-badge">Day 1</span></td><td>Instagram + LinkedIn</td><td>🚀 Launch announcement</td><td>Awareness</td></tr>
+      <tr><td><span class="day-badge">Day 3</span></td><td>Instagram</td><td>🎯 Problem/solution post</td><td>Engagement</td></tr>
+      <tr><td><span class="day-badge">Day 5</span></td><td>LinkedIn</td><td>📖 Founder story</td><td>Trust building</td></tr>
+      <tr><td><span class="day-badge">Day 7</span></td><td>Instagram</td><td>🎨 Tool demo / screenshot</td><td>Traffic</td></tr>
+      <tr><td><span class="day-badge">Day 9</span></td><td>LinkedIn</td><td>💡 Naming tips article</td><td>Authority</td></tr>
+      <tr><td><span class="day-badge">Day 11</span></td><td>Instagram</td><td>❓ Poll / Question</td><td>Engagement</td></tr>
+      <tr><td><span class="day-badge">Day 14</span></td><td>Instagram + LinkedIn</td><td>📊 First milestone post</td><td>Social proof</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const igPosts = [
+  {
+    type: "Launch Post",
+    goal: "launch",
+    goalLabel: "🚀 Launch",
+    text: `Spent months building something I wish existed when I started my business.
+
+Introducing BizNameCraft — a free AI tool that generates business names, slogans, domain ideas & brand color palettes in seconds.
+
+No sign-up. No cost. Just describe your business and go.
+
+Perfect if you're:
+→ Starting a new business
+→ Rebranding an existing one
+→ Stuck on naming a side project
+
+Link in bio 👆 Try it free today.`,
+    hashtags: "#businessname #startupname #entrepreneurship #businessideas #startuplife #newbusiness #brandidentity #smallbusiness #founder #startup #branding #businesstips #entrepreneur #solopreneur #sidehustle #businessowner #nameGenerator #AItools #freetool #brandname"
+  },
+  {
+    type: "Value Post",
+    goal: "engagement",
+    goalLabel: "💬 Engagement",
+    text: `The #1 mistake founders make when naming their business:
+
+They pick a name they LOVE instead of a name that WORKS.
+
+A great business name needs to:
+✅ Be easy to spell from sound
+✅ Be available as a .com domain
+✅ Pass the trademark check
+✅ Work in 5 years when you've grown
+
+Your personal taste is the last thing that should drive the decision.
+
+Save this if you're naming a business soon 👆
+
+What's the hardest part of naming YOUR business? Drop it below 👇`,
+    hashtags: "#businessnaming #startuptips #entrepreneurmindset #businessadvice #foundertips #branding #businessname #smallbusinessowner #startupfounder #namegeneration #brandbuilding #businessgrowth #entrepreneurship #bizadvice #newbusiness"
+  },
+  {
+    type: "Tool Demo",
+    goal: "traffic",
+    goalLabel: "🔗 Traffic",
+    text: `POV: You just described your business and got 9 unique name ideas in 4 seconds 🤯
+
+That's what BizNameCraft does.
+
+Each name comes with:
+→ A creative tagline
+→ Why it works for your brand
+→ Domain name suggestions
+→ A complete color palette
+
+All free. All instant. No sign-up needed.
+
+Link in bio → biznamecraft.com
+
+Try it and drop your favorite generated name in the comments 👇`,
+    hashtags: "#aitools #businessname #freetools #startuptool #brandname #entrepreneurtools #businessnaming #productlaunch #buildinpublic #sideproject #startuplife #solopreneurlife #creativetools #namegenerator #businessideas"
+  },
+  {
+    type: "Relatable",
+    goal: "awareness",
+    goalLabel: "📢 Awareness",
+    text: `Real conversation every week:
+
+Friend: "I've had this business idea for 2 years"
+Me: "Why haven't you started?"
+Friend: "I can't think of a good name"
+
+Naming paralysis is real — and it stops more businesses from launching than lack of funding ever will.
+
+The name doesn't have to be perfect. It has to be good enough to start.
+
+BizNameCraft generates 9 ideas in seconds so you can stop overthinking and start building.
+
+Link in bio 🔗`,
+    hashtags: "#entrepreneurship #startuplife #businessideas #founder #solopreneur #sidehustle #businesstips #entrepreneurmindset #buildinpublic #juststart #businessowner #newbusiness #brandname #businessname #startupfounder"
+  },
+  {
+    type: "Engagement",
+    goal: "engagement",
+    goalLabel: "💬 Engagement",
+    text: `Quick poll for founders and entrepreneurs 👇
+
+What's the HARDEST part of starting a business?
+
+A) Coming up with a name
+B) Finding customers
+C) Building the product
+D) Getting funding
+
+Drop your letter below — I'm curious where most people get stuck.
+
+(If you said A — I built something for you. Link in bio 😄)`,
+    hashtags: "#entrepreneurship #founder #startuplife #businessowner #businesstips #solopreneur #sidehustle #polls #startupfounder #smallbusiness #entrepreneur #businessgrowth #buildinpublic #newbusiness #bizadvice"
+  }
+];
+
+const liPosts = [
+  {
+    type: "Launch Announcement",
+    goal: "launch",
+    goalLabel: "🚀 Launch",
+    text: `I just launched BizNameCraft — and I want to tell you why.
+
+Last year I watched 3 friends abandon business ideas because they couldn't agree on a name.
+
+Not because the ideas were bad. Because naming paralysis is real.
+
+So I built BizNameCraft: a free AI tool that generates business names, slogans, domain ideas, and brand color palettes in seconds.
+
+No sign-up. No credit card. Just describe your business and get results instantly.
+
+In the first week:
+→ 500+ names generated
+→ 200+ color palettes created
+→ 100+ domain ideas explored
+
+If you're launching, rebranding, or helping a client name their business — this is for you.
+
+Try it free: biznamecraft.com
+
+Would love your feedback 🙏 What features would make this more useful for you?`,
+    hashtags: ""
+  },
+  {
+    type: "Thought Leadership",
+    goal: "awareness",
+    goalLabel: "📢 Awareness",
+    text: `Hot take: Most business names are chosen for the wrong reasons.
+
+Founders choose names because:
+• They like how it sounds
+• It's available on .com
+• Their friends said it was cool
+
+None of those are the right reason.
+
+The right question to ask: "Does this name make it easier or harder for my ideal customer to trust and remember me?"
+
+A name that's easy to say, impossible to misspell, and emotionally resonant is worth 10x more than a "cool" name that confuses people.
+
+3 things a great business name must do:
+1. Be memorable after one hearing
+2. Communicate your brand personality
+3. Be available to trademark and register
+
+Building BizNameCraft taught me that the best names aren't random — they're strategic.
+
+What's the best business name you've ever heard — and why did it work?`,
+    hashtags: ""
+  },
+  {
+    type: "Founder Story",
+    goal: "engagement",
+    goalLabel: "💬 Engagement",
+    text: `6 months ago I couldn't afford a branding agency.
+
+I had a business idea. I had a product. I had customers waiting.
+
+But I was stuck on a name.
+
+Every name I liked was taken. Every domain was parked. Every "brand consultant" wanted $2,000 for a naming workshop.
+
+So I built my own solution.
+
+BizNameCraft is what I wish had existed when I was starting out.
+
+Free. Instant. AI-powered. No sign-up required.
+
+It generates:
+✅ Business names (with taglines + explanations)
+✅ Slogan & tagline options
+✅ Domain name ideas across .com, .io, .co
+✅ Complete brand color palettes with CSS variables
+
+Today I'm sharing it publicly for the first time.
+
+If this helps even one founder get unstuck and launch — it was worth building.
+
+Try it at biznamecraft.com — and let me know what you think.`,
+    hashtags: ""
+  },
+  {
+    type: "Tips & Value",
+    goal: "awareness",
+    goalLabel: "📢 Awareness",
+    text: `7 business naming rules I learned the hard way:
+
+1. Say it out loud 20 times before committing
+   (Does it still feel right? Can you say it fast?)
+
+2. Text it to 5 people and ask them to spell it back
+   (If 2+ get it wrong — reconsider)
+
+3. Search it on Google before falling in love
+   (Negative associations you didn't know about are brutal to discover late)
+
+4. Check trademark before you print a single business card
+   (USPTO search takes 5 minutes and can save you a rebrand)
+
+5. Secure ALL social handles the day you decide
+   (Squatters move fast once you announce publicly)
+
+6. Your .com doesn't have to be perfect — it has to be clear
+   (getbiznamecraft.com beats a confusing exact-match)
+
+7. Name the company, not the product
+   (You'll pivot. Your name needs room to grow with you.)
+
+Which of these surprised you most?
+
+(And if you're still stuck on naming — biznamecraft.com generates ideas free)`,
+    hashtags: ""
+  },
+  {
+    type: "Social Proof",
+    goal: "traffic",
+    goalLabel: "🔗 Traffic",
+    text: `What 1,000 generated business names taught me about branding.
+
+After watching BizNameCraft generate over 1,000 names in its first month, I noticed a pattern.
+
+The names people saved and came back to share weren't the cleverest ones.
+
+They were the ones that:
+→ Sounded natural when said out loud
+→ Had an obvious domain available
+→ Made the founder feel something
+
+Not sophisticated. Not complex. Just clear and resonant.
+
+The best brand names don't make you think.
+They make you feel.
+
+If you're naming a business right now — try this:
+Generate 20 options. Sleep on them. The one you're still thinking about tomorrow is probably the right one.
+
+Try BizNameCraft free at biznamecraft.com
+
+What's a business name (yours or someone else's) that you think is genuinely great? I'd love to hear what makes it work.`,
+    hashtags: ""
+  }
+];
+
+function renderPosts(posts, containerId, platform) {
+  const container = document.getElementById(containerId);
+  posts.forEach((post, i) => {
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    const fullText = post.hashtags ? `${post.text}\n\n${post.hashtags}` : post.text;
+    card.innerHTML = `
+      <div class="post-top">
+        <div class="post-type">${platform} · ${post.type}</div>
+        <span class="post-goal ${post.goal}">${post.goalLabel}</span>
+      </div>
+      <div class="post-body">
+        <div class="post-text">${post.text}</div>
+        ${post.hashtags ? `<div class="post-hashtags">${post.hashtags}</div>` : ''}
+      </div>
+      <div class="post-actions">
+        <button class="copy-btn" onclick="copyPost(this, \`${fullText.replace(/`/g,'\\`')}\`)">📋 Copy Full Post</button>
+        <button class="copy-btn" onclick="copyPost(this, \`${post.text.replace(/`/g,'\\`')}\`)">Copy Text Only</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+renderPosts(igPosts, 'ig-posts', 'Instagram');
+renderPosts(liPosts, 'li-posts', 'LinkedIn');
+
+function copyPost(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    showToast();
+    setTimeout(() => { btn.textContent = btn.textContent.includes('Full') ? '📋 Copy Full Post' : 'Copy Text Only'; btn.classList.remove('copied'); }, 2500);
+  });
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+
+
+<script>
+// ── Dropdown ──
+function toggleDropdown() {
+  const dd = document.getElementById('toolsDropdown');
+  dd.classList.toggle('open');
+  document.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', dd.classList.contains('open'));
+}
+document.addEventListener('click', function(e) {
+  const dd = document.getElementById('toolsDropdown');
+  if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+});
+// ── Mobile menu ──
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.mobile-nav a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('mobileNav').classList.remove('open');
+    });
+  });
+});
+</script>
+</body>
+</html>

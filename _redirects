@@ -1,0 +1,10 @@
+# BizNameCraft redirects
+/tools          /biznamecraft-index.html   301
+/generator      /biznamecraft-index.html   301
+/colors         /biznamecraft-colors.html  301
+/blog           /biznamecraft-blog.html    301
+/about          /about.html                301
+/privacy        /privacy-policy.html       301
+
+# SPA fallback (keep last)
+/*              /index.html                200

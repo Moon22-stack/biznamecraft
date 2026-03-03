@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Color Palette Generator — Brand Hex Codes &amp; CSS | BizNameCraft</title>
+<meta name="description" content="Free brand color palette generator. Create professional brand colors with hex codes, CSS variables & usage tips instantly. AI-powered. No sign-up needed.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080c;--s1:#101015;--s2:#18181f;--border:#222230;--text:#f0eeff;--muted:#6a6880;--lime:#c8f060;--violet:#8b7fff;--coral:#ff7c5c;--teal:#3dddc8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(ellipse,rgba(255,124,92,0.07),transparent 70%);pointer-events:none;z-index:0;}
+
+.ad-slot{background:var(--s2);border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;}
+.top-ad{background:var(--s1);border-bottom:1px solid var(--border);padding:10px;display:flex;justify-content:center;position:relative;z-index:20;}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,12,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:58px;}
+.logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--lime);text-decoration:none;}
+.logo span{color:var(--text);}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-l{color:var(--muted);font-size:0.8rem;text-decoration:none;padding:7px 12px;border-radius:8px;transition:all 0.15s;}
+.nav-l:hover{color:var(--text);background:var(--s2);}
+.nav-cta{background:var(--lime);color:#08080c;font-size:0.8rem;font-weight:600;padding:7px 16px;border-radius:8px;text-decoration:none;}
+.nav-cta:hover{background:#d8ff6a;}
+
+.hero{text-align:center;padding:64px 20px 44px;position:relative;z-index:1;}
+.eyebrow{display:inline-block;font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--coral);border:1px solid rgba(255,124,92,0.25);padding:5px 14px;border-radius:999px;margin-bottom:18px;animation:rise 0.6s ease both;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.4rem,6vw,4.5rem);font-weight:900;letter-spacing:-2px;line-height:1.0;animation:rise 0.6s 0.1s ease both;}
+.hero h1 em{font-style:italic;color:var(--coral);}
+.hero-sub{margin:14px auto 0;font-size:0.92rem;color:var(--muted);max-width:480px;line-height:1.7;animation:rise 0.6s 0.2s ease both;}
+
+/* FORM */
+.form-wrap{max-width:680px;margin:36px auto 0;padding:0 20px;position:relative;z-index:1;animation:rise 0.6s 0.3s ease both;}
+.form-card{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:30px;}
+label{display:block;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.92rem;padding:12px 14px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,124,92,0.1);}
+textarea{resize:vertical;min-height:72px;}
+.form-row{margin-bottom:18px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr;}}
+.pills{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{background:var(--bg);border:1px solid var(--border);color:var(--muted);font-size:0.72rem;padding:6px 13px;border-radius:999px;cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif;user-select:none;}
+.pill:hover{border-color:var(--coral);color:var(--text);}
+.pill.on{background:rgba(255,124,92,0.12);border-color:var(--coral);color:var(--coral);}
+.gen-btn{width:100%;background:var(--coral);color:#fff;border:none;border-radius:12px;font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;padding:15px;cursor:pointer;margin-top:6px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.gen-btn:hover{background:#ff9070;transform:translateY(-1px);box-shadow:0 8px 28px rgba(255,124,92,0.25);}
+.gen-btn:disabled{opacity:0.55;cursor:not-allowed;transform:none;}
+.spinner{width:17px;height:17px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
+
+/* PALETTE OUTPUT */
+.palette-wrap{max-width:900px;margin:40px auto;padding:0 20px;position:relative;z-index:1;}
+.palette-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+.palette-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;}
+.export-btns{display:flex;gap:8px;}
+.export-btn{background:var(--s1);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.72rem;padding:7px 14px;border-radius:8px;cursor:pointer;transition:all 0.15s;}
+.export-btn:hover{border-color:#444;color:var(--text);}
+
+/* COLOR SWATCHES */
+.swatches-row{display:flex;gap:0;border-radius:16px;overflow:hidden;margin-bottom:28px;height:120px;}
+.swatch{flex:1;cursor:pointer;position:relative;transition:flex 0.3s;}
+.swatch:hover{flex:2;}
+.swatch-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.5);padding:6px 10px;font-size:0.65rem;letter-spacing:0.08em;opacity:0;transition:opacity 0.2s;text-align:center;}
+.swatch:hover .swatch-label{opacity:1;}
+
+/* COLOR CARDS */
+.colors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:28px;}
+.color-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;animation:popIn 0.4s ease both;}
+.color-preview{height:90px;cursor:pointer;transition:transform 0.2s;}
+.color-preview:hover{transform:scale(1.02);}
+.color-info{padding:14px;}
+.color-role{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.color-name{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;margin-bottom:4px;}
+.color-hex{font-size:0.8rem;color:var(--muted);font-family:'DM Mono','Courier New',monospace;margin-bottom:10px;}
+.color-uses{font-size:0.72rem;color:#666;line-height:1.5;margin-bottom:10px;}
+.copy-hex{background:var(--bg);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.68rem;padding:5px 11px;border-radius:6px;cursor:pointer;transition:all 0.15s;width:100%;}
+.copy-hex:hover{border-color:var(--coral);color:var(--coral);}
+
+/* CSS OUTPUT */
+.css-block{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.css-block-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);}
+.css-block-title{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.css-code{padding:18px;font-family:'DM Mono','Courier New',monospace;font-size:0.78rem;color:#aaa;line-height:1.7;overflow-x:auto;white-space:pre;}
+.css-code .var-name{color:var(--violet);}
+.css-code .hex-val{color:var(--coral);}
+
+/* USAGE TIPS */
+.tips-section{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:28px;}
+.tips-title{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.tip-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.tip-item:last-child{border-bottom:none;}
+.tip-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.tip-body{font-size:0.8rem;color:#aaa;line-height:1.6;}
+.tip-body strong{color:var(--text);}
+
+/* AD MID */
+.ad-center{display:flex;justify-content:center;margin:36px 0;position:relative;z-index:1;}
+
+/* RELATED */
+.related-section{max-width:900px;margin:0 auto 60px;padding:0 20px;position:relative;z-index:1;}
+.related-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;margin-bottom:16px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:580px){.related-grid{grid-template-columns:1fr;}}
+.related-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px;text-decoration:none;color:inherit;transition:all 0.15s;display:block;}
+.related-card:hover{border-color:#333;transform:translateY(-2px);}
+.related-icon{font-size:1.3rem;margin-bottom:8px;}
+.related-name{font-family:'Fraunces',serif;font-size:0.95rem;font-weight:700;margin-bottom:4px;}
+.related-desc{font-size:0.72rem;color:var(--muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--coral);color:#fff;font-size:0.78rem;font-weight:500;padding:9px 20px;border-radius:999px;transition:transform 0.3s;z-index:999;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+@keyframes popIn{from{opacity:0;transform:scale(0.93);}to{opacity:1;transform:scale(1);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ============================================
+   MOBILE OPTIMIZATION — Full Responsive Suite
+   ============================================ */
+
+/* Base mobile resets */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; height: auto; }
+table { width: 100%; overflow-x: auto; display: block; }
+
+/* Touch-friendly buttons & links */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+button { min-height: 44px; }
+
+/* ---- 768px TABLET ---- */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.15rem; }
+  .nav-links 
+  .nav-cta { font-size: 0.75rem; padding: 7px 13px; }
+
+  /* Hero */
+  .hero { padding: 60px 16px 48px; }
+  .hero h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); letter-spacing: -1.5px; }
+  .hero-sub { font-size: 0.92rem; }
+  .hero-actions { flex-direction: column; align-items: center; gap: 10px; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 340px; text-align: center; padding: 14px 20px; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .stat-num { font-size: 1.6rem; }
+  .free-strip { padding: 10px 14px; border-radius: 12px; gap: 6px; }
+  .free-item { font-size: 0.7rem; padding: 0 8px; }
+  .free-divider { display: none; }
+
+  /* Sections */
+  .section { padding: 48px 16px; }
+  .section-title { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+  .how-section { padding: 48px 16px; }
+  .steps { grid-template-columns: 1fr; gap: 24px; }
+  .tools-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tool-card { padding: 22px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .related-grid { grid-template-columns: 1fr; }
+  .faq-q { font-size: 0.85rem; padding: 15px 16px; }
+  .faq-a { padding: 0 16px 14px; }
+  .cta-section { padding: 64px 16px; }
+  .ad-center { padding: 0 8px; }
+  .ad-slot.ad-leaderboard, .ad-leaderboard { width: 100% !important; height: 60px !important; }
+
+  /* Form */
+  .form-wrap { padding: 0 14px; }
+  .form-card { padding: 22px 18px; border-radius: 16px; }
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .gen-btn { font-size: 1rem; padding: 14px; }
+  input, select, textarea { font-size: 16px !important; } /* prevent zoom on iOS */
+
+  /* Results */
+  .results-grid, .names-grid, .colors-grid { grid-template-columns: 1fr; }
+  .palette-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .export-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .swatches-row { height: 80px; }
+
+  /* Blog */
+  .blog-hero h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+  .posts-grid { grid-template-columns: 1fr; }
+  .post-card { padding: 20px; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .article h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .art-body h2 { font-size: 1.2rem; }
+  .vol-links { gap: 6px; }
+  .vol-link { font-size: 0.7rem; padding: 6px 11px; }
+
+  /* Social kit */
+  .posts-grid { grid-template-columns: 1fr; }
+  .schedule-table { font-size: 0.72rem; }
+  .schedule-table td, .schedule-table th { padding: 8px 10px; }
+
+  /* Footer */
+  .footer-links { gap: 12px; }
+  .footer-links a { font-size: 0.75rem; }
+
+  /* Detail panel (tools page) */
+  .detail-panel { width: 100% !important; right: -100% !important; }
+  .detail-panel.open { right: 0 !important; }
+
+  /* Privacy page */
+  .privacy-content { padding: 0 16px; }
+  .privacy-content h1 { font-size: clamp(1.8rem,6vw,2.5rem); }
+}
+
+/* ---- 480px MOBILE ---- */
+@media (max-width: 480px) {
+  .hero { padding: 48px 14px 36px; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); letter-spacing: -1px; }
+  .hero-badge { font-size: 0.6rem; padding: 4px 10px; text-align: center; }
+  .hero-stats { gap: 14px; }
+  .stat-num { font-size: 1.4rem; }
+  .stat-label { font-size: 0.6rem; }
+  .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .tool-name { font-size: 1.05rem; }
+  .result-main, .name-text { font-size: 1.15rem; }
+  .nav-inner { height: 50px; }
+  .logo { font-size: 1.05rem; }
+  .nav-cta { padding: 6px 11px; font-size: 0.72rem; }
+  .form-card { padding: 18px 14px; }
+  .gen-btn { font-size: 0.95rem; border-radius: 10px; }
+  .free-banner { padding: 14px 16px; }
+  .free-banner-text { font-size: 0.95rem; }
+  .free-banner-badge { font-size: 0.72rem; padding: 6px 14px; }
+  .post-title { font-size: 1rem; }
+  .post-excerpt { font-size: 0.74rem; }
+  .testi-text { font-size: 0.8rem; }
+  .step-box { padding: 14px; gap: 10px; }
+  .step-num { font-size: 1.1rem; }
+  .color-card .color-preview { height: 70px; }
+  .names-table { font-size: 0.72rem; }
+  .names-table td, .names-table th { padding: 7px 8px; }
+  .checklist li { font-size: 0.8rem; }
+  .art-body p, .art-body li { font-size: 0.84rem; }
+  .schedule-table { display: none; }
+  .ad-slot { height: 50px !important; font-size: 0.55rem; }
+}
+
+/* ---- TOUCH HOVER STATES ---- */
+@media (hover: none) {
+  .tool-card:hover, .post-card:hover, .blog-card:hover,
+  .result-card:hover, .name-card:hover, .color-card:hover { transform: none; }
+  .btn-primary:hover, .gen-btn:hover { transform: none; }
+}
+
+
+
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+.logo:hover { opacity: 0.85; }
+
+/* Desktop nav links — ALWAYS visible on desktop */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-block !important;
+}
+.nav-l:hover { color: #ece9f8; background: #1a1a26; }
+.nav-l.active { color: #ece9f8; background: #1a1a26; }
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-left: 6px;
+  display: inline-block !important;
+  transition: background 0.15s;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile dropdown — hidden by default */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 14px;
+  gap: 3px;
+}
+.mobile-nav a {
+  color: #8888aa;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: block;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav .mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700;
+  margin-top: 8px;
+  text-align: center;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Tablet: 900px ── */
+@media (max-width: 900px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+}
+
+/* ── Mobile: 768px — switch to hamburger ── */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links { gap: 0; }
+  /* Hide ALL desktop links and CTA on mobile */
+  .nav-links .nav-l { display: none !important; }
+  .nav-links .nav-cta { display: none !important; }
+  /* Show hamburger */
+  .nav-hamburger { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+
+/* ═══════════════════════ UNIVERSAL NAV ═══════════════════════ */
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+  gap: 8px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+
+/* Desktop links wrapper */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+.nav-l:hover, .nav-l.active { color: #ece9f8; background: #1a1a26; }
+
+/* ── TOOLS DROPDOWN ── */
+.nav-dropdown {
+  position: relative;
+}
+.nav-dropdown-btn {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  background: none;
+  border: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn.active { color: #ece9f8; background: #1a1a26; }
+.nav-dropdown-btn .chevron {
+  font-size: 0.6rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.nav-dropdown.open .nav-dropdown-btn .chevron { transform: rotate(180deg); }
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #13131e;
+  border: 1px solid #2a2a3a;
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 230px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 200;
+}
+.nav-dropdown.open .nav-dropdown-menu { display: flex; }
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #aaa;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.dropdown-item:hover { background: #1e1e2e; color: #ece9f8; }
+.dropdown-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.di-lime { background: rgba(200,240,96,0.1); }
+.di-violet { background: rgba(139,127,255,0.1); }
+.di-teal { background: rgba(61,221,200,0.1); }
+.di-coral { background: rgba(255,124,92,0.1); }
+.dropdown-item-text strong { display: block; font-size: 0.8rem; color: #ddd; font-weight: 500; }
+.dropdown-item-text span { font-size: 0.7rem; color: #555; }
+
+.dropdown-divider { height: 1px; background: #252535; margin: 4px 0; }
+
+/* CTA */
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-block !important;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile menu */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 16px;
+  gap: 3px;
+}
+.mobile-nav a, .mobile-nav-section-title {
+  color: #888;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav-section-title {
+  color: #444 !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px 4px !important;
+  pointer-events: none;
+}
+.mobile-nav-divider { height: 1px; background: #1e1e2e; margin: 4px 0; }
+.mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700 !important;
+  margin-top: 8px;
+  justify-content: center !important;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+  .nav-dropdown-btn { font-size: 0.75rem; padding: 6px 8px; }
+}
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links .nav-l,
+  .nav-links .nav-cta,
+  .nav-links .nav-dropdown { display: none !important; }
+  .nav-hamburger { display: flex; }
+}
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+</style>
+
+  <!-- SEO: Canonical + Open Graph -->
+  <link rel="canonical" href="https://www.biznamecraft.com/biznamecraft-colors.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Color Palette Generator — Brand Hex Codes &amp; CSS | BizNameCraft">
+  <meta property="og:description" content="Generate a complete brand color palette with hex codes, CSS variables & usage tips instantly. Free AI color tool. No sign-up needed.">
+  <meta property="og:url" content="https://www.biznamecraft.com/biznamecraft-colors.html">
+  <meta property="og:site_name" content="BizNameCraft">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Color Palette Generator — Brand Hex Codes &amp; CSS | BizNameCraft">
+  <meta name="twitter:description" content="Generate a complete brand color palette with hex codes, CSS variables & usage tips instantly. Free AI color tool. No sign-up needed.">
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Free Brand Color Palette Generator",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free AI brand color palette generator. Describe your brand and get a complete professional color palette with hex codes, CSS variables, and usage tips instantly.",
+  "url": "https://www.biznamecraft.com/biznamecraft-colors.html"
+}
+</script>
+</head>
+<body>
+
+<div class="top-ad">
+  <div class="ad-slot" style="width:728px;max-width:100%;height:90px;">AdSense 728×90 — Replace with your code</div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">BizName<span>Craft</span></a>
+    <div class="nav-links">
+      <a class="nav-l" href="index.html">Home</a>
+
+      <!-- Tools Dropdown -->
+      <div class="nav-dropdown" id="toolsDropdown">
+        <button class="nav-dropdown-btn active" onclick="toggleDropdown()" aria-expanded="false">
+          🛠️ Tools <span class="chevron">▼</span>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a class="dropdown-item" href="biznamecraft-index.html">
+            <div class="dropdown-icon di-lime">🏷️</div>
+            <div class="dropdown-item-text"><strong>Business Name Generator</strong><span>AI names for your brand</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#slogans">
+            <div class="dropdown-icon di-violet">✨</div>
+            <div class="dropdown-item-text"><strong>Slogan & Tagline Generator</strong><span>Memorable brand lines</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#domains">
+            <div class="dropdown-icon di-teal">🌐</div>
+            <div class="dropdown-item-text"><strong>Domain Name Generator</strong><span>Find your perfect .com</span></div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="biznamecraft-colors.html">
+            <div class="dropdown-icon di-coral">🎨</div>
+            <div class="dropdown-item-text"><strong>Color Palette Generator</strong><span>Professional brand colors</span></div>
+          </a>
+        </div>
+      </div>
+
+      <a class="nav-l" href="biznamecraft-blog.html">Blog</a>
+      <a class="nav-l" href="about.html">About</a>
+      <a class="nav-l" href="privacy-policy.html">Privacy</a>
+      <a class="nav-cta" href="biznamecraft-index.html">🎁 Try Free</a>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-section-title">🛠️ Tools</div>
+    <a href="biznamecraft-index.html">🏷️ Business Name Generator</a>
+    <a href="biznamecraft-index.html#slogans">✨ Slogan & Tagline Generator</a>
+    <a href="biznamecraft-index.html#domains">🌐 Domain Name Generator</a>
+    <a href="biznamecraft-colors.html">🎨 Color Palette Generator</a>
+    <div class="mobile-nav-divider"></div>
+    <a href="biznamecraft-blog.html">📝 Blog</a>
+    <a href="about.html">👋 About</a>
+    <a href="privacy-policy.html">🔒 Privacy</a>
+    <a class="mobile-cta" href="biznamecraft-index.html">🎁 Try Free — No Sign-up</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">🎨 Free Color Tool</div>
+  <h1>Brand Color<br><em>Palette</em> Generator</h1>
+  <p class="hero-sub">Describe your brand and get a complete professional color palette with hex codes, CSS variables, and usage tips — instantly.</p>
+</div>
+
+<div style="max-width:680px;margin:0 auto 0;padding:0 20px;position:relative;z-index:1;">
+  <h2 style="font-family:Fraunces,serif;font-size:1.1rem;font-weight:700;color:#c8f060;margin-bottom:6px;">Generate a free brand color palette in seconds</h2>
+  <h2 style="display:none">How the free brand color palette generator works</h2>
+  <p style="font-size:0.8rem;color:#6a6880;margin-bottom:20px;">Describe your brand personality and industry — our AI creates a complete professional color palette with hex codes, CSS variables, and usage guidance.</p>
+</div>
+<div class="form-wrap">
+  <div class="form-card">
+    <div class="form-row">
+      <label>Describe your brand or business</label>
+      <textarea id="brand-desc" placeholder="e.g. A premium skincare brand for busy professionals, minimalist and clean..."></textarea>
+    </div>
+    <div class="form-grid">
+      <div class="form-row" style="margin-bottom:0">
+        <label>Industry</label>
+        <select id="industry">
+          <option value="">Any</option>
+          <option>Technology / SaaS</option><option>Health & Wellness</option>
+          <option>Food & Beverage</option><option>Fashion / Lifestyle</option>
+          <option>Finance</option><option>Education</option>
+          <option>Creative / Design</option><option>E-commerce</option>
+          <option>Travel</option><option>Real Estate</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label>Color mood</label>
+        <select id="mood">
+          <option>Professional & Trustworthy</option>
+          <option>Bold & Energetic</option>
+          <option>Calm & Minimal</option>
+          <option>Warm & Friendly</option>
+          <option>Luxury & Premium</option>
+          <option>Playful & Fun</option>
+          <option>Natural & Organic</option>
+          <option>Dark & Dramatic</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:18px">
+      <label>Color preferences (optional)</label>
+      <div class="pills">
+        <span class="pill" data-v="blues and greens">Blues & Greens</span>
+        <span class="pill" data-v="warm oranges and reds">Warm Tones</span>
+        <span class="pill" data-v="purples and violets">Purples</span>
+        <span class="pill" data-v="neutrals and earth tones">Neutrals</span>
+        <span class="pill" data-v="black and white minimal">Monochrome</span>
+        <span class="pill" data-v="pastels and soft tones">Pastels</span>
+        <span class="pill" data-v="bright and neon">Bright & Neon</span>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generatePalette()">
+      <div class="spinner" id="spin"></div>
+      <span id="btntxt">🎨 Generate Color Palette</span>
+    </button>
+  </div>
+</div>
+
+<div class="palette-wrap" id="paletteWrap" style="display:none">
+  <div class="palette-header">
+    <div class="palette-title" id="paletteTitle">Your Brand Palette</div>
+    <div class="export-btns">
+      <button class="export-btn" onclick="copyCSS()">Copy CSS Variables</button>
+      <button class="export-btn" onclick="copyAllHex()">Copy All Hex Codes</button>
+    </div>
+  </div>
+
+  <!-- SWATCH BAR -->
+  <div class="swatches-row" id="swatchRow"></div>
+
+  <!-- COLOR CARDS -->
+  <div class="colors-grid" id="colorsGrid"></div>
+
+  <!-- CSS VARIABLES -->
+  <div class="css-block">
+    <div class="css-block-header">
+      <div class="css-block-title">CSS Variables — Ready to paste</div>
+      <button class="export-btn" onclick="copyCSS()">Copy</button>
+    </div>
+    <div class="css-code" id="cssCode"></div>
+  </div>
+
+  <!-- USAGE TIPS -->
+  <div class="tips-section">
+    <div class="tips-title">🎯 How to use your palette</div>
+    <div id="tipsList"></div>
+  </div>
+</div>
+
+<!-- AD -->
+<div class="ad-center">
+  <div class="ad-slot" style="width:468px;max-width:100%;height:60px;">AdSense 468×60 — Replace with your code</div>
+</div>
+
+<!-- RELATED TOOLS -->
+<div class="related-section">
+  <div class="related-title">More free brand tools</div>
+  <div class="related-grid">
+    <a class="related-card" href="biznamecraft-index.html">
+      <div class="related-icon">🏷️</div>
+      <div class="related-name">Name Generator</div>
+      <div class="related-desc">Generate unique business name ideas</div>
+    </a>
+    <a class="related-card" href="biznamecraft-index.html">
+      <div class="related-icon">✨</div>
+      <div class="related-name">Slogan Generator</div>
+      <div class="related-desc">Create memorable brand taglines</div>
+    </a>
+    <a class="related-card" href="biznamecraft-index.html">
+      <div class="related-icon">🌐</div>
+      <div class="related-name">Domain Generator</div>
+      <div class="related-desc">Find available domain name ideas</div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER AD -->
+<div class="ad-center">
+  <div class="ad-slot" style="width:300px;height:250px;">AdSense 300×250 — Replace with your code</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => p.classList.toggle('on')));
+
+function getPrefs() {
+  return [...document.querySelectorAll('.pill.on')].map(p => p.dataset.v).join(', ');
+}
+
+async function generatePalette() {
+  const desc = document.getElementById('brand-desc').value.trim();
+  if (!desc) {
+    const el = document.getElementById('brand-desc');
+    el.focus(); el.style.borderColor='#ff6b6b';
+    setTimeout(()=>el.style.borderColor='',1500); return;
+  }
+  const industry = document.getElementById('industry').value;
+  const mood     = document.getElementById('mood').value;
+  const prefs    = getPrefs();
+
+  const btn  = document.querySelector('.gen-btn');
+  const spin = document.getElementById('spin');
+  const txt  = document.getElementById('btntxt');
+  btn.disabled=true; spin.style.display='block'; txt.textContent='Generating...';
+
+  // Unique seed + random color direction for variety every run
+  const seed  = Math.random().toString(36).slice(2,9);
+  const temps = ['warm','cool','neutral','high-contrast','muted','vibrant','pastel','dark','earthy','neon'];
+  const dirs  = ['analogous harmony','complementary contrast','triadic balance','split-complementary','monochromatic depth'];
+  const temp  = temps[Math.floor(Math.random()*temps.length)];
+  const dir   = dirs[Math.floor(Math.random()*dirs.length)];
+
+  const prompt = `You are a professional brand color designer.
+
+Create a UNIQUE brand color palette for:
+Description: ${desc}
+${industry ? 'Industry: '+industry : ''}
+Mood: ${mood}
+${prefs ? 'Color preferences: '+prefs : ''}
+Run ID: ${seed}
+Color temperature: ${temp}
+Harmony approach: ${dir}
+
+Generate exactly 6 colors with these roles: Primary, Secondary, Accent, Background, Surface, Text.
+Make the colors creative, on-brand, and actually usable together.
+Each run should produce a noticeably different palette.
+
+Return ONLY valid JSON (no markdown, no explanation):
+{"paletteName":"Creative 2-3 word name","paletteDescription":"One sentence about this palette","colors":[{"role":"Primary","name":"Color name","hex":"#xxxxxx","uses":"Where to use it","cssVar":"--color-primary"}],"tips":[{"title":"Tip title","body":"Actionable tip"}]}
+
+Include exactly 5 tips. Use real hex codes.`;
+
+  try {
+    // Call Netlify serverless function — no CORS issues, API key stays server-side
+    let res, data;
+    try {
+      res = await fetch('/.netlify/functions/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+      });
+    } catch (netErr) {
+      throw new Error('⚠️ Function not found. Fix: In Netlify → Site settings → Environment variables → add ANTHROPIC_API_KEY with your key from console.anthropic.com. Then redeploy.');
+    }
+
+    try {
+      data = await res.json();
+    } catch(e) {
+      throw new Error('Unexpected server response (status ' + res.status + ').');
+    }
+
+    if (!res.ok) {
+      const msg = (data && data.error && data.error.message) ? data.error.message :
+                  (data && data.error) ? String(data.error) : 'Server error ' + res.status;
+      if (res.status === 401) throw new Error('Invalid API key. Check ANTHROPIC_API_KEY in Netlify.');
+      if (res.status === 500) throw new Error('API key not set. Add ANTHROPIC_API_KEY in Netlify dashboard.');
+      throw new Error(msg);
+    }
+
+    const rawTxt = (data.content || []).map(b=>b.text||'').join('').trim();
+    const jsonStr = rawTxt.replace(/^```json\s*/i,'').replace(/^```\s*/i,'').replace(/```\s*$/i,'').trim();
+
+    let palette;
+    try {
+      palette = JSON.parse(jsonStr);
+    } catch {
+      const match = jsonStr.match(/\{[\s\S]*\}/);
+      if (match) palette = JSON.parse(match[0]);
+      else throw new Error('Could not parse AI response. Please try again.');
+    }
+
+    renderPalette(palette);
+
+  } catch(e) {
+    console.error(e);
+    const t = document.createElement('div');
+    t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2a1a1a;border:1px solid #ff7c5c;color:#ff7c5c;padding:12px 20px;border-radius:10px;font-size:0.82rem;z-index:9999;max-width:340px;text-align:center;';
+    t.textContent='⚠️ '+(e.message||'Something went wrong. Please try again.');
+    document.body.appendChild(t); setTimeout(()=>t.remove(),6000);
+    renderFallback();
+  } finally {
+    btn.disabled=false; spin.style.display='none'; txt.textContent='🎨 Generate Again';
+  }
+}
+
+let currentPalette = null;
+
+function renderPalette(palette) {
+  currentPalette = palette;
+  document.getElementById('paletteWrap').style.display = 'block';
+  document.getElementById('paletteTitle').textContent = palette.paletteName || 'Your Brand Palette';
+
+  // Swatches
+  const swatchRow = document.getElementById('swatchRow');
+  swatchRow.innerHTML = '';
+  palette.colors.forEach(c => {
+    const s = document.createElement('div');
+    s.className = 'swatch';
+    s.style.background = c.hex;
+    s.innerHTML = `<div class="swatch-label">${c.hex}</div>`;
+    s.onclick = () => { navigator.clipboard.writeText(c.hex); showToast(`${c.hex} copied!`); };
+    swatchRow.appendChild(s);
+  });
+
+  // Cards
+  const grid = document.getElementById('colorsGrid');
+  grid.innerHTML = '';
+  palette.colors.forEach((c, i) => {
+    const card = document.createElement('div');
+    card.className = 'color-card';
+    card.style.animationDelay = `${i*0.07}s`;
+    const isDark = isColorDark(c.hex);
+    card.innerHTML = `
+      <div class="color-preview" style="background:${c.hex}" onclick="copyHex('${c.hex}')">
+        <div style="height:100%;display:flex;align-items:flex-end;padding:10px;">
+          <span style="font-size:0.7rem;color:${isDark?'rgba(255,255,255,0.6)':'rgba(0,0,0,0.5)'};letter-spacing:0.05em;">click to copy</span>
+        </div>
+      </div>
+      <div class="color-info">
+        <div class="color-role">${c.role}</div>
+        <div class="color-name">${c.name}</div>
+        <div class="color-hex">${c.hex}</div>
+        <div class="color-uses">${c.uses}</div>
+        <button class="copy-hex" onclick="copyHex('${c.hex}')">Copy ${c.hex}</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // CSS
+  const cssLines = [':root {', ...palette.colors.map(c => `  ${c.cssVar}: ${c.hex};`), '}'];
+  document.getElementById('cssCode').textContent = cssLines.join('\n');
+
+  // Tips
+  const tipsList = document.getElementById('tipsList');
+  tipsList.innerHTML = '';
+  (palette.tips || []).forEach((tip, i) => {
+    const colors = palette.colors;
+    const dotColor = colors[i % colors.length]?.hex || '#888';
+    const div = document.createElement('div');
+    div.className = 'tip-item';
+    div.innerHTML = `
+      <div class="tip-dot" style="background:${dotColor}"></div>
+      <div class="tip-body"><strong>${tip.title}:</strong> ${tip.body}</div>
+    `;
+    tipsList.appendChild(div);
+  });
+
+  document.getElementById('paletteWrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderFallback() {
+  renderPalette({
+    paletteName: "Ocean Professional",
+    paletteDescription: "A confident, trustworthy palette with deep ocean tones and clean whites.",
+    colors: [
+      {role:"Primary",name:"Ocean Deep",hex:"#1a4a6b",uses:"Buttons, headlines, key CTAs",cssVar:"--color-primary"},
+      {role:"Secondary",name:"Coastal Blue",hex:"#2e7ab5",uses:"Links, secondary buttons, highlights",cssVar:"--color-secondary"},
+      {role:"Accent",name:"Sunlit Teal",hex:"#3dd6c8",uses:"Badges, tags, accent elements",cssVar:"--color-accent"},
+      {role:"Background",name:"Cloud White",hex:"#f8fafc",uses:"Page backgrounds, large sections",cssVar:"--color-background"},
+      {role:"Surface",name:"Pearl",hex:"#ffffff",uses:"Cards, modals, input fields",cssVar:"--color-surface"},
+      {role:"Text",name:"Charcoal",hex:"#1e293b",uses:"Body text, headings, labels",cssVar:"--color-text"},
+    ],
+    tips: [
+      {title:"60-30-10 Rule",body:"Use your Background color for 60% of the design, Primary for 30%, and Accent for 10%."},
+      {title:"Contrast check",body:"Always test Primary and Accent colors on both light and dark surfaces for accessibility."},
+      {title:"White space is color",body:"Your Background shade works hardest when paired with generous white space."},
+      {title:"Accent sparingly",body:"Use Sunlit Teal only for the most important interactive elements — overuse kills its impact."},
+      {title:"Text hierarchy",body:"Use full opacity Charcoal for headlines, 70% opacity for body, 40% for captions."},
+    ]
+  });
+}
+
+function isColorDark(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return (0.299*r + 0.587*g + 0.114*b) < 128;
+}
+
+function copyHex(hex) {
+  navigator.clipboard.writeText(hex);
+  showToast(`${hex} copied!`);
+}
+
+function copyCSS() {
+  const code = document.getElementById('cssCode').textContent;
+  navigator.clipboard.writeText(code);
+  showToast('CSS variables copied!');
+}
+
+function copyAllHex() {
+  if (!currentPalette) return;
+  const hexes = currentPalette.colors.map(c => `${c.role}: ${c.hex}`).join('\n');
+  navigator.clipboard.writeText(hexes);
+  showToast('All hex codes copied!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+</script>
+
+
+<script>
+// ── Dropdown ──
+function toggleDropdown() {
+  const dd = document.getElementById('toolsDropdown');
+  dd.classList.toggle('open');
+  document.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', dd.classList.contains('open'));
+}
+document.addEventListener('click', function(e) {
+  const dd = document.getElementById('toolsDropdown');
+  if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+});
+// ── Mobile menu ──
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.mobile-nav a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('mobileNav').classList.remove('open');
+    });
+  });
+});
+</script>
+</body>
+</html>

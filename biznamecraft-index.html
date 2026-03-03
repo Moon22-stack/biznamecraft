@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizNameCraft — Free Business Name, Slogan & Domain Generator</title>
+<meta name="description" content="Free AI-powered brand tools for entrepreneurs. Generate business names, slogans, taglines, and domain name ideas instantly.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090f;
+  --surface: #11111a;
+  --surface2: #1a1a26;
+  --border: #252535;
+  --text: #ece9f8;
+  --muted: #6b6b88;
+  --accent: #c8f060;
+  --accent2: #7b6cff;
+  --accent3: #ff6b6b;
+  --accent4: #38d4d4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:-300px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(123,108,255,0.1) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+/* AD SLOTS */
+.ad-slot{background:var(--surface2);border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;}
+.ad-leaderboard{width:728px;max-width:100%;height:90px;}
+.ad-rectangle{width:300px;height:250px;}
+.ad-banner{width:100%;max-width:468px;height:60px;}
+
+/* TOP AD */
+.top-ad{background:var(--surface);border-bottom:1px solid var(--border);padding:10px;display:flex;justify-content:center;position:relative;z-index:10;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(9,9,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--accent);letter-spacing:-0.5px;text-decoration:none;}
+.logo span{color:var(--text);}
+.nav-tabs{display:flex;gap:4px;}
+.nav-tab{background:none;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.8rem;padding:7px 14px;border-radius:8px;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.nav-tab:hover{color:var(--text);background:var(--surface2);}
+.nav-tab.active{color:var(--accent);background:rgba(200,240,96,0.08);}
+@media(max-width:600px){.nav-tab{padding:6px 10px;font-size:0.72rem;}}
+
+/* HERO */
+.hero{text-align:center;padding:70px 20px 50px;position:relative;z-index:1;}
+.hero-eyebrow{display:inline-block;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent4);border:1px solid rgba(56,212,212,0.25);padding:5px 14px;border-radius:999px;margin-bottom:18px;animation:rise 0.6s ease both;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:900;line-height:1.0;letter-spacing:-2px;animation:rise 0.6s 0.1s ease both;}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{margin-top:14px;font-size:0.95rem;color:var(--muted);max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;animation:rise 0.6s 0.2s ease both;}
+.tool-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px;animation:rise 0.6s 0.3s ease both;}
+.tool-pill{font-size:0.75rem;padding:7px 16px;border-radius:999px;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.tool-pill:hover,.tool-pill.active{color:var(--accent);border-color:var(--accent);background:rgba(200,240,96,0.07);}
+
+/* TOOL PAGES */
+.tool-page{display:none;max-width:700px;margin:0 auto;padding:0 20px 60px;position:relative;z-index:1;}
+.tool-page.active{display:block;}
+
+/* FORM CARD */
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;margin-bottom:28px;}
+.form-card h2{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:800;margin-bottom:6px;}
+.form-card .subtitle{font-size:0.82rem;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+.form-row{margin-bottom:18px;}
+label{display:block;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+input[type=text],select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.92rem;padding:12px 15px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;appearance:none;}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(123,108,255,0.12);}
+textarea{resize:vertical;min-height:80px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr;}}
+.pills-row{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{background:var(--bg);border:1px solid var(--border);color:var(--muted);font-size:0.73rem;padding:6px 13px;border-radius:999px;cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif;user-select:none;}
+.pill:hover{border-color:var(--accent2);color:var(--text);}
+.pill.on{background:rgba(123,108,255,0.14);border-color:var(--accent2);color:var(--accent2);}
+.gen-btn{width:100%;background:var(--accent);color:#09090f;border:none;border-radius:12px;font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;padding:15px;cursor:pointer;margin-top:6px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.gen-btn:hover{background:#d8ff6a;transform:translateY(-1px);box-shadow:0 8px 28px rgba(200,240,96,0.2);}
+.gen-btn:disabled{opacity:0.55;cursor:not-allowed;transform:none;}
+.spinner{width:17px;height:17px;border:2px solid rgba(0,0,0,0.15);border-top-color:#09090f;border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
+
+/* RESULTS */
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px;}
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;transition:all 0.2s;animation:popIn 0.4s ease both;cursor:default;}
+.result-card:hover{border-color:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.3);}
+.result-main{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;line-height:1.2;margin-bottom:5px;}
+.result-tag{font-size:0.63rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent2);margin-bottom:9px;}
+.result-desc{font-size:0.77rem;color:var(--muted);line-height:1.65;margin-bottom:13px;}
+.card-actions{display:flex;gap:7px;}
+.btn-sm{font-family:'DM Sans',sans-serif;font-size:0.7rem;padding:5px 11px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent);}
+.btn-sm.faved{border-color:var(--accent3);color:var(--accent3);background:rgba(255,107,107,0.08);}
+.results-label{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+.results-label span{font-size:0.7rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;}
+.ad-mid-wrap{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0;}
+
+/* FAVS */
+.favs-bar{background:var(--surface);border:1px solid rgba(255,107,107,0.2);border-radius:14px;padding:16px 20px;margin-bottom:20px;display:none;}
+.favs-bar.show{display:block;}
+.favs-title{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent3);margin-bottom:10px;}
+.favs-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.fav-chip{background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.25);color:var(--accent3);font-size:0.78rem;padding:5px 12px;border-radius:999px;display:flex;align-items:center;gap:7px;animation:popIn 0.3s ease;}
+.fav-chip button{background:none;border:none;color:var(--accent3);cursor:pointer;opacity:0.5;font-size:0.75rem;padding:0;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--accent);color:#09090f;font-size:0.78rem;font-weight:500;padding:9px 20px;border-radius:999px;transition:transform 0.3s;z-index:999;pointer-events:none;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* DOMAIN SPECIFIC */
+.domain-card .ext-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.ext-badge{font-size:0.7rem;padding:3px 9px;border-radius:5px;font-weight:500;}
+.ext-badge.available{background:rgba(200,240,96,0.12);color:var(--accent);border:1px solid rgba(200,240,96,0.2);}
+.ext-badge.check{background:rgba(123,108,255,0.1);color:var(--accent2);border:1px solid rgba(123,108,255,0.2);}
+
+/* FOOTER AD */
+.footer-ad-wrap{display:flex;justify-content:center;padding:20px 0 60px;position:relative;z-index:1;}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+@keyframes popIn{from{opacity:0;transform:scale(0.93);}to{opacity:1;transform:scale(1);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ============================================
+   MOBILE OPTIMIZATION — Full Responsive Suite
+   ============================================ */
+
+/* Base mobile resets */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; height: auto; }
+table { width: 100%; overflow-x: auto; display: block; }
+
+/* Touch-friendly buttons & links */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+button { min-height: 44px; }
+
+/* ---- 768px TABLET ---- */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.15rem; }
+  .nav-links 
+  .nav-cta { font-size: 0.75rem; padding: 7px 13px; }
+
+  /* Hero */
+  .hero { padding: 60px 16px 48px; }
+  .hero h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); letter-spacing: -1.5px; }
+  .hero-sub { font-size: 0.92rem; }
+  .hero-actions { flex-direction: column; align-items: center; gap: 10px; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 340px; text-align: center; padding: 14px 20px; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .stat-num { font-size: 1.6rem; }
+  .free-strip { padding: 10px 14px; border-radius: 12px; gap: 6px; }
+  .free-item { font-size: 0.7rem; padding: 0 8px; }
+  .free-divider { display: none; }
+
+  /* Sections */
+  .section { padding: 48px 16px; }
+  .section-title { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+  .how-section { padding: 48px 16px; }
+  .steps { grid-template-columns: 1fr; gap: 24px; }
+  .tools-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tool-card { padding: 22px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .related-grid { grid-template-columns: 1fr; }
+  .faq-q { font-size: 0.85rem; padding: 15px 16px; }
+  .faq-a { padding: 0 16px 14px; }
+  .cta-section { padding: 64px 16px; }
+  .ad-center { padding: 0 8px; }
+  .ad-slot.ad-leaderboard, .ad-leaderboard { width: 100% !important; height: 60px !important; }
+
+  /* Form */
+  .form-wrap { padding: 0 14px; }
+  .form-card { padding: 22px 18px; border-radius: 16px; }
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .gen-btn { font-size: 1rem; padding: 14px; }
+  input, select, textarea { font-size: 16px !important; } /* prevent zoom on iOS */
+
+  /* Results */
+  .results-grid, .names-grid, .colors-grid { grid-template-columns: 1fr; }
+  .palette-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .export-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .swatches-row { height: 80px; }
+
+  /* Blog */
+  .blog-hero h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+  .posts-grid { grid-template-columns: 1fr; }
+  .post-card { padding: 20px; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .article h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .art-body h2 { font-size: 1.2rem; }
+  .vol-links { gap: 6px; }
+  .vol-link { font-size: 0.7rem; padding: 6px 11px; }
+
+  /* Social kit */
+  .posts-grid { grid-template-columns: 1fr; }
+  .schedule-table { font-size: 0.72rem; }
+  .schedule-table td, .schedule-table th { padding: 8px 10px; }
+
+  /* Footer */
+  .footer-links { gap: 12px; }
+  .footer-links a { font-size: 0.75rem; }
+
+  /* Detail panel (tools page) */
+  .detail-panel { width: 100% !important; right: -100% !important; }
+  .detail-panel.open { right: 0 !important; }
+
+  /* Privacy page */
+  .privacy-content { padding: 0 16px; }
+  .privacy-content h1 { font-size: clamp(1.8rem,6vw,2.5rem); }
+}
+
+/* ---- 480px MOBILE ---- */
+@media (max-width: 480px) {
+  .hero { padding: 48px 14px 36px; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); letter-spacing: -1px; }
+  .hero-badge { font-size: 0.6rem; padding: 4px 10px; text-align: center; }
+  .hero-stats { gap: 14px; }
+  .stat-num { font-size: 1.4rem; }
+  .stat-label { font-size: 0.6rem; }
+  .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .tool-name { font-size: 1.05rem; }
+  .result-main, .name-text { font-size: 1.15rem; }
+  .nav-inner { height: 50px; }
+  .logo { font-size: 1.05rem; }
+  .nav-cta { padding: 6px 11px; font-size: 0.72rem; }
+  .form-card { padding: 18px 14px; }
+  .gen-btn { font-size: 0.95rem; border-radius: 10px; }
+  .free-banner { padding: 14px 16px; }
+  .free-banner-text { font-size: 0.95rem; }
+  .free-banner-badge { font-size: 0.72rem; padding: 6px 14px; }
+  .post-title { font-size: 1rem; }
+  .post-excerpt { font-size: 0.74rem; }
+  .testi-text { font-size: 0.8rem; }
+  .step-box { padding: 14px; gap: 10px; }
+  .step-num { font-size: 1.1rem; }
+  .color-card .color-preview { height: 70px; }
+  .names-table { font-size: 0.72rem; }
+  .names-table td, .names-table th { padding: 7px 8px; }
+  .checklist li { font-size: 0.8rem; }
+  .art-body p, .art-body li { font-size: 0.84rem; }
+  .schedule-table { display: none; }
+  .ad-slot { height: 50px !important; font-size: 0.55rem; }
+}
+
+/* ---- TOUCH HOVER STATES ---- */
+@media (hover: none) {
+  .tool-card:hover, .post-card:hover, .blog-card:hover,
+  .result-card:hover, .name-card:hover, .color-card:hover { transform: none; }
+  .btn-primary:hover, .gen-btn:hover { transform: none; }
+}
+
+
+
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+.logo:hover { opacity: 0.85; }
+
+/* Desktop nav links — ALWAYS visible on desktop */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-block !important;
+}
+.nav-l:hover { color: #ece9f8; background: #1a1a26; }
+.nav-l.active { color: #ece9f8; background: #1a1a26; }
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-left: 6px;
+  display: inline-block !important;
+  transition: background 0.15s;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile dropdown — hidden by default */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 14px;
+  gap: 3px;
+}
+.mobile-nav a {
+  color: #8888aa;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: block;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav .mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700;
+  margin-top: 8px;
+  text-align: center;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Tablet: 900px ── */
+@media (max-width: 900px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+}
+
+/* ── Mobile: 768px — switch to hamburger ── */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links { gap: 0; }
+  /* Hide ALL desktop links and CTA on mobile */
+  .nav-links .nav-l { display: none !important; }
+  .nav-links .nav-cta { display: none !important; }
+  /* Show hamburger */
+  .nav-hamburger { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+
+/* ═══════════════════════ UNIVERSAL NAV ═══════════════════════ */
+nav {
+  background: rgba(9,9,15,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #252535;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 58px;
+  gap: 8px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #c8f060;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo span { color: #ece9f8; }
+
+/* Desktop links wrapper */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
+}
+.nav-l {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+.nav-l:hover, .nav-l.active { color: #ece9f8; background: #1a1a26; }
+
+/* ── TOOLS DROPDOWN ── */
+.nav-dropdown {
+  position: relative;
+}
+.nav-dropdown-btn {
+  color: #6b6b88;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  background: none;
+  border: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn.active { color: #ece9f8; background: #1a1a26; }
+.nav-dropdown-btn .chevron {
+  font-size: 0.6rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.nav-dropdown.open .nav-dropdown-btn .chevron { transform: rotate(180deg); }
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #13131e;
+  border: 1px solid #2a2a3a;
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 230px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 200;
+}
+.nav-dropdown.open .nav-dropdown-menu { display: flex; }
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #aaa;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.dropdown-item:hover { background: #1e1e2e; color: #ece9f8; }
+.dropdown-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.di-lime { background: rgba(200,240,96,0.1); }
+.di-violet { background: rgba(139,127,255,0.1); }
+.di-teal { background: rgba(61,221,200,0.1); }
+.di-coral { background: rgba(255,124,92,0.1); }
+.dropdown-item-text strong { display: block; font-size: 0.8rem; color: #ddd; font-weight: 500; }
+.dropdown-item-text span { font-size: 0.7rem; color: #555; }
+
+.dropdown-divider { height: 1px; background: #252535; margin: 4px 0; }
+
+/* CTA */
+.nav-cta {
+  background: #c8f060;
+  color: #09090f !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-block !important;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: #d8ff6a; }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #252535;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px 9px;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ece9f8;
+  border-radius: 2px;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+/* Mobile menu */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #11111a;
+  border-top: 1px solid #252535;
+  padding: 10px 14px 16px;
+  gap: 3px;
+}
+.mobile-nav a, .mobile-nav-section-title {
+  color: #888;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: all 0.15s;
+}
+.mobile-nav a:hover { color: #ece9f8; background: #1a1a26; }
+.mobile-nav-section-title {
+  color: #444 !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px 4px !important;
+  pointer-events: none;
+}
+.mobile-nav-divider { height: 1px; background: #1e1e2e; margin: 4px 0; }
+.mobile-cta {
+  background: #c8f060 !important;
+  color: #09090f !important;
+  font-weight: 700 !important;
+  margin-top: 8px;
+  justify-content: center !important;
+  border-radius: 9px;
+}
+.mobile-nav.open { display: flex; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .nav-l { font-size: 0.75rem; padding: 6px 8px; }
+  .nav-dropdown-btn { font-size: 0.75rem; padding: 6px 8px; }
+}
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 16px; height: 54px; }
+  .logo { font-size: 1.1rem; }
+  .nav-links .nav-l,
+  .nav-links .nav-cta,
+  .nav-links .nav-dropdown { display: none !important; }
+  .nav-hamburger { display: flex; }
+}
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 12px; height: 50px; }
+  .logo { font-size: 1rem; }
+}
+
+
+.tool-tabs-wrap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+</style>
+
+  <!-- SEO: Canonical + Open Graph -->
+  <link rel="canonical" href="https://www.biznamecraft.com/biznamecraft-index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Business Name Generator — Create Unique Business Names Instantly | BizNameCraft">
+  <meta property="og:description" content="Generate 9+ unique business names, slogans & domain ideas instantly. Free AI-powered tool. No sign-up required.">
+  <meta property="og:url" content="https://www.biznamecraft.com/biznamecraft-index.html">
+  <meta property="og:site_name" content="BizNameCraft">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Business Name Generator — Create Unique Business Names Instantly | BizNameCraft">
+  <meta name="twitter:description" content="Generate 9+ unique business names, slogans & domain ideas instantly. Free AI-powered tool. No sign-up required.">
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Free Business Name Generator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Generate unique, memorable business names instantly with AI. Also includes slogan generator and domain name ideas. Free, no sign-up required.",
+  "url": "https://www.biznamecraft.com/biznamecraft-index.html",
+  "featureList": [
+    "AI Business Name Generator",
+    "Slogan and Tagline Generator",
+    "Domain Name Ideas Generator",
+    "Save favorite names",
+    "Copy to clipboard",
+    "Industry and style filters"
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- TOP AD -->
+<div class="top-ad">
+  <div class="ad-slot ad-leaderboard">AdSense 728×90 — Replace with your code</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">BizName<span>Craft</span></a>
+    <div class="nav-links">
+      <a class="nav-l" href="index.html">Home</a>
+
+      <!-- Tools Dropdown -->
+      <div class="nav-dropdown" id="toolsDropdown">
+        <button class="nav-dropdown-btn active" onclick="toggleDropdown()" aria-expanded="false">
+          🛠️ Tools <span class="chevron">▼</span>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a class="dropdown-item" href="biznamecraft-index.html">
+            <div class="dropdown-icon di-lime">🏷️</div>
+            <div class="dropdown-item-text"><strong>Business Name Generator</strong><span>AI names for your brand</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#slogans">
+            <div class="dropdown-icon di-violet">✨</div>
+            <div class="dropdown-item-text"><strong>Slogan & Tagline Generator</strong><span>Memorable brand lines</span></div>
+          </a>
+          <a class="dropdown-item" href="biznamecraft-index.html#domains">
+            <div class="dropdown-icon di-teal">🌐</div>
+            <div class="dropdown-item-text"><strong>Domain Name Generator</strong><span>Find your perfect .com</span></div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="biznamecraft-colors.html">
+            <div class="dropdown-icon di-coral">🎨</div>
+            <div class="dropdown-item-text"><strong>Color Palette Generator</strong><span>Professional brand colors</span></div>
+          </a>
+        </div>
+      </div>
+
+      <a class="nav-l" href="biznamecraft-blog.html">Blog</a>
+      <a class="nav-l" href="about.html">About</a>
+      <a class="nav-l" href="privacy-policy.html">Privacy</a>
+      <a class="nav-cta" href="biznamecraft-index.html">🎁 Try Free</a>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-section-title">🛠️ Tools</div>
+    <a href="biznamecraft-index.html">🏷️ Business Name Generator</a>
+    <a href="biznamecraft-index.html#slogans">✨ Slogan & Tagline Generator</a>
+    <a href="biznamecraft-index.html#domains">🌐 Domain Name Generator</a>
+    <a href="biznamecraft-colors.html">🎨 Color Palette Generator</a>
+    <div class="mobile-nav-divider"></div>
+    <a href="biznamecraft-blog.html">📝 Blog</a>
+    <a href="about.html">👋 About</a>
+    <a href="privacy-policy.html">🔒 Privacy</a>
+    <a class="mobile-cta" href="biznamecraft-index.html">🎁 Try Free — No Sign-up</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-eyebrow">Free AI Brand Tools</div>
+  <h1>Build your brand<br><em>from scratch</em></h1>
+  <p class="hero-sub">Three powerful free tools to generate your business name, slogan, and domain ideas — powered by AI, no sign-up needed.</p>
+  <div class="tool-tabs-wrap">
+    <button class="nav-tab active" onclick="switchTool(event,'names')">🏷️ Business Names</button>
+    <button class="nav-tab" onclick="switchTool(event,'slogans')">✨ Slogans</button>
+    <button class="nav-tab" onclick="switchTool(event,'domains')">🌐 Domains</button>
+  </div>
+</div>
+
+<!-- ============ TOOL: BUSINESS NAMES ============ -->
+<div class="tool-page active" id="page-names">
+
+  <div class="form-card">
+    <h2>Business Name Generator</h2>
+    <p class="subtitle">Describe your business and get unique, memorable name ideas in seconds.</p>
+
+    <div class="form-row">
+      <label>What does your business do?</label>
+      <textarea id="n-desc" placeholder="e.g. A mobile app that helps freelancers track invoices and expenses..."></textarea>
+    </div>
+    <div class="form-grid">
+      <div class="form-row" style="margin-bottom:0">
+        <label>Industry</label>
+        <select id="n-industry">
+          <option value="">Any</option>
+          <option>Technology / SaaS</option><option>E-commerce</option><option>Health & Wellness</option>
+          <option>Food & Beverage</option><option>Finance</option><option>Education</option>
+          <option>Creative / Design</option><option>Consulting</option><option>Fashion</option><option>Travel</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label>How many names?</label>
+        <select id="n-count"><option value="6">6</option><option value="9" selected>9</option><option value="12">12</option></select>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:18px">
+      <label>Name style</label>
+      <div class="pills-row" id="n-styles">
+        <span class="pill" data-v="Modern & Minimal">Modern & Minimal</span>
+        <span class="pill" data-v="Playful & Fun">Playful & Fun</span>
+        <span class="pill" data-v="Bold & Disruptive">Bold & Disruptive</span>
+        <span class="pill" data-v="Catchy One-Word">One-Word</span>
+        <span class="pill" data-v="Compound Word">Compound</span>
+        <span class="pill" data-v="Abstract / Made-up">Abstract</span>
+        <span class="pill" data-v="Nature-Inspired">Nature</span>
+        <span class="pill" data-v="Professional">Professional</span>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generate('names')">
+      <div class="spinner" id="n-spin"></div>
+      <span id="n-btntxt">✦ Generate Names</span>
+    </button>
+  </div>
+
+  <div class="favs-bar" id="n-favs-bar">
+    <div class="favs-title">❤️ Saved Names</div>
+    <div class="favs-chips" id="n-favs-list"></div>
+  </div>
+
+  <div id="n-results" style="display:none">
+    <div class="results-label">Generated Names <span id="n-count-label"></span></div>
+    <div class="results-grid" id="n-grid"></div>
+  </div>
+
+  <!-- MID AD -->
+  <div style="display:flex;justify-content:center;margin:32px 0;">
+    <div class="ad-slot ad-banner">AdSense 468×60 — Replace with your code</div>
+  </div>
+</div>
+
+<!-- ============ TOOL: SLOGANS ============ -->
+<div class="tool-page" id="page-slogans">
+
+  <div class="form-card">
+    <h2>Slogan & Tagline Generator</h2>
+    <p class="subtitle">Create punchy, memorable slogans that make your brand impossible to forget.</p>
+
+    <div class="form-row">
+      <label>Your business name</label>
+      <input type="text" id="s-name" placeholder="e.g. Launchly">
+    </div>
+    <div class="form-row">
+      <label>What do you do / offer?</label>
+      <textarea id="s-desc" placeholder="e.g. We help freelancers get paid faster with smart invoicing tools..."></textarea>
+    </div>
+    <div class="form-grid">
+      <div class="form-row" style="margin-bottom:0">
+        <label>Tone</label>
+        <select id="s-tone">
+          <option>Inspiring & Motivational</option>
+          <option>Witty & Clever</option>
+          <option>Bold & Confident</option>
+          <option>Friendly & Approachable</option>
+          <option>Professional & Trustworthy</option>
+          <option>Minimalist & Clean</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label>How many slogans?</label>
+        <select id="s-count"><option value="6">6</option><option value="9" selected>9</option><option value="12">12</option></select>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:18px">
+      <label>Slogan style</label>
+      <div class="pills-row" id="s-styles">
+        <span class="pill" data-v="Short & punchy (3-5 words)">Short & Punchy</span>
+        <span class="pill" data-v="Question format">Question Format</span>
+        <span class="pill" data-v="Rhyming">Rhyming</span>
+        <span class="pill" data-v="Action-oriented">Action-Oriented</span>
+        <span class="pill" data-v="Emotional">Emotional</span>
+        <span class="pill" data-v="Alliteration">Alliteration</span>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generate('slogans')">
+      <div class="spinner" id="s-spin"></div>
+      <span id="s-btntxt">✦ Generate Slogans</span>
+    </button>
+  </div>
+
+  <div class="favs-bar" id="s-favs-bar">
+    <div class="favs-title">❤️ Saved Slogans</div>
+    <div class="favs-chips" id="s-favs-list"></div>
+  </div>
+
+  <div id="s-results" style="display:none">
+    <div class="results-label">Generated Slogans <span id="s-count-label"></span></div>
+    <div class="results-grid" id="s-grid"></div>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin:32px 0;">
+    <div class="ad-slot ad-banner">AdSense 468×60 — Replace with your code</div>
+  </div>
+</div>
+
+<!-- ============ TOOL: DOMAINS ============ -->
+<div class="tool-page" id="page-domains">
+
+  <div class="form-card">
+    <h2>Domain Name Ideas Generator</h2>
+    <p class="subtitle">Find available, creative domain names for your brand — including .com, .io, .co and more.</p>
+
+    <div class="form-row">
+      <label>Your business name or keywords</label>
+      <input type="text" id="d-name" placeholder="e.g. Launchly, or keywords like 'fast invoice freelance'">
+    </div>
+    <div class="form-row">
+      <label>What does your business do? (optional)</label>
+      <textarea id="d-desc" placeholder="e.g. Invoicing app for freelancers..." style="min-height:60px"></textarea>
+    </div>
+    <div class="form-grid">
+      <div class="form-row" style="margin-bottom:0">
+        <label>Preferred extensions</label>
+        <select id="d-ext">
+          <option value="all">All extensions</option>
+          <option value=".com">.com only</option>
+          <option value=".io">.io / .co focus</option>
+          <option value=".app">.app / .dev focus</option>
+          <option value="creative">Creative extensions</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label>How many ideas?</label>
+        <select id="d-count"><option value="6">6</option><option value="9" selected>9</option><option value="12">12</option></select>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:18px">
+      <label>Domain style</label>
+      <div class="pills-row" id="d-styles">
+        <span class="pill" data-v="Exact match to brand name">Exact match</span>
+        <span class="pill" data-v="Short & memorable (under 8 chars)">Short</span>
+        <span class="pill" data-v="With prefix (get, try, use, my)">With prefix</span>
+        <span class="pill" data-v="With suffix (app, hq, labs, co)">With suffix</span>
+        <span class="pill" data-v="Hyphenated">Hyphenated</span>
+        <span class="pill" data-v="Creative misspelling">Creative spelling</span>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generate('domains')">
+      <div class="spinner" id="d-spin"></div>
+      <span id="d-btntxt">✦ Generate Domain Ideas</span>
+    </button>
+  </div>
+
+  <div class="favs-bar" id="d-favs-bar">
+    <div class="favs-title">❤️ Saved Domains</div>
+    <div class="favs-chips" id="d-favs-list"></div>
+  </div>
+
+  <div id="d-results" style="display:none">
+    <div class="results-label">Domain Ideas <span id="d-count-label"></span></div>
+    <div class="results-grid" id="d-grid"></div>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin:32px 0;">
+    <div class="ad-slot ad-banner">AdSense 468×60 — Replace with your code</div>
+  </div>
+</div>
+
+<!-- FOOTER AD -->
+<div class="footer-ad-wrap">
+  <div class="ad-slot ad-rectangle">AdSense 300×250 — Replace with your code</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const favs = { names: new Set(), slogans: new Set(), domains: new Set() };
+
+// Tab switching
+function switchTool(e, tool) {
+  document.querySelectorAll('.tool-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + tool).classList.add('active');
+  e.currentTarget.classList.add('active');
+  document.getElementById('hero').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Pills
+document.querySelectorAll('.pill').forEach(p => {
+  p.addEventListener('click', () => p.classList.toggle('on'));
+});
+
+function getSelectedPills(containerId) {
+  return [...document.querySelectorAll('#' + containerId + ' .pill.on')].map(p => p.dataset.v);
+}
+
+// ── BUILD PROMPT ──
+function buildPrompt(tool) {
+  // Random seed so AI gives different results every run
+  const seed = Math.random().toString(36).slice(2, 9);
+  const pick = (arr, n) => arr.slice().sort(() => Math.random() - 0.5).slice(0, n).join(', ');
+
+  if (tool === 'names') {
+    const desc     = document.getElementById('n-desc').value.trim();
+    const industry = document.getElementById('n-industry').value;
+    const count    = document.getElementById('n-count').value;
+    const styles   = getSelectedPills('n-styles');
+    const approach = pick(['invented word','compound word','metaphor-based','action verb','Latin/Greek root','nature-inspired','abstract concept','alliterative','emotion-evoking','place-inspired'], 3);
+    return `You are a creative branding expert. Generate exactly ${count} unique business names.
+Business: ${desc}
+${industry ? 'Industry: ' + industry : ''}
+${styles.length ? 'Styles wanted: ' + styles.join(', ') : ''}
+Naming approach this run: ${approach}
+Run ID: ${seed}
+
+Rules:
+- Every name must be completely different in sound and structure
+- Avoid overused words: Nexus, Nova, Apex, Spark, Hub, Pro, Zen, Flow
+- Mix syllable counts (1-4 syllables)
+- Make names memorable and pronounceable
+
+Respond with ONLY a valid JSON array, no explanation, no markdown:
+[{"name":"ExampleName","style":"Modern","tagline":"A short 6-8 word tagline","why":"One sentence why this name works"}]`;
+  }
+
+  if (tool === 'slogans') {
+    const bname  = document.getElementById('s-name').value.trim();
+    const desc   = document.getElementById('s-desc').value.trim();
+    const tone   = document.getElementById('s-tone').value;
+    const count  = document.getElementById('s-count').value;
+    const styles = getSelectedPills('s-styles');
+    const struct = pick(['2-3 word punch','question format','imperative command','rhyme/alliteration','paradox/contrast','metaphor','benefit-first','emotion-first','humorous','aspirational'], 3);
+    return `You are a brand copywriter. Generate exactly ${count} memorable slogans/taglines.
+${bname ? 'Brand name: ' + bname : ''}
+Business: ${desc}
+Tone: ${tone}
+${styles.length ? 'Style preferences: ' + styles.join(', ') : ''}
+Structures to use this run: ${struct}
+Run ID: ${seed}
+
+Rules:
+- Each slogan must have completely different rhythm and structure
+- No clichés: "Your journey starts here", "Built for you", "The future of X"
+- Be creative and memorable
+
+Respond with ONLY a valid JSON array, no explanation, no markdown:
+[{"slogan":"Example slogan here","style":"Bold","emotion":"Confidence","why":"One sentence why it works"}]`;
+  }
+
+  // domains
+  const dname   = document.getElementById('d-name').value.trim();
+  const ddesc   = document.getElementById('d-desc').value.trim();
+  const ext     = document.getElementById('d-ext').value;
+  const dcount  = document.getElementById('d-count').value;
+  const dstyles = getSelectedPills('d-styles');
+  const dappr   = pick(['get/use/try prefix','-ly/-ify/-io suffix','portmanteau blend','keyword+verb','short invented word','dropped vowels','alliteration','foreign word'], 3);
+  return `You are a domain naming expert. Generate exactly ${dcount} creative domain names.
+Brand keywords: ${dname}
+${ddesc ? 'Business: ' + ddesc : ''}
+Preferred extension: ${ext}
+${dstyles.length ? 'Styles: ' + dstyles.join(', ') : ''}
+Approaches this run: ${dappr}
+Run ID: ${seed}
+
+Rules:
+- Keep names under 12 characters
+- Each name must feel completely different
+- Include 2-3 extension variants per name (.com .io .co .app .net .dev .store)
+
+Respond with ONLY a valid JSON array, no explanation, no markdown:
+[{"domain":"example","extensions":[".com",".io",".co"],"style":"Modern","why":"One sentence why it works"}]`;
+}
+
+async function generate(tool) {
+  const prefix  = tool === 'names' ? 'n' : tool === 'slogans' ? 's' : 'd';
+  const btn     = document.querySelector('#page-' + tool + ' .gen-btn');
+  const spinner = document.getElementById(prefix + '-spin');
+  const btnTxt  = document.getElementById(prefix + '-btntxt');
+
+  // Validate inputs
+  if (tool === 'names'   && !document.getElementById('n-desc').value.trim()) { highlight('n-desc');  return; }
+  if (tool === 'slogans' && !document.getElementById('s-desc').value.trim()) { highlight('s-desc');  return; }
+  if (tool === 'domains' && !document.getElementById('d-name').value.trim()) { highlight('d-name');  return; }
+
+  // Lock UI
+  btn.disabled          = true;
+  spinner.style.display = 'block';
+  btnTxt.textContent    = 'Generating...';
+
+  const prompt = buildPrompt(tool);
+
+  try {
+    // Call our Netlify serverless function — no CORS, no API key in browser
+    let res, data;
+    try {
+      res = await fetch('/.netlify/functions/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+      });
+    } catch (netErr) {
+      throw new Error('⚠️ Function not found. Fix: In Netlify → Site settings → Environment variables → add ANTHROPIC_API_KEY with your key from console.anthropic.com. Then redeploy.');
+    }
+
+    try {
+      data = await res.json();
+    } catch (e) {
+      throw new Error('Server returned an unexpected response (status ' + res.status + '). Check your Netlify function logs.');
+    }
+
+    if (!res.ok) {
+      const msg = (data && data.error && data.error.message) ? data.error.message :
+                  (data && data.error) ? String(data.error) :
+                  'Server error ' + res.status;
+      if (res.status === 401) throw new Error('Invalid API key. Check ANTHROPIC_API_KEY in Netlify environment variables.');
+      if (res.status === 429) throw new Error('Rate limit hit. Please wait a moment and try again.');
+      if (res.status === 529) throw new Error('Anthropic API is overloaded. Please try again in a moment.');
+      if (res.status === 500) throw new Error('API key not set. Go to Netlify dashboard → Environment variables → add ANTHROPIC_API_KEY.');
+      throw new Error(msg);
+    }
+
+    const rawTxt = (data.content || []).map(b => b.text || '').join('').trim();
+
+    // Strip markdown fences if present
+    const jsonStr = rawTxt
+      .replace(/^```json\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/```\s*$/i, '')
+      .trim();
+
+    let items;
+    try {
+      items = JSON.parse(jsonStr);
+    } catch {
+      // Try to extract JSON array from anywhere in the response
+      const match = jsonStr.match(/\[[\s\S]*\]/);
+      if (match) items = JSON.parse(match[0]);
+      else throw new Error('AI response was not valid JSON. Please try again.');
+    }
+
+    if (!Array.isArray(items) || items.length === 0) throw new Error('No results returned. Please try again.');
+
+    renderResults(tool, items);
+
+  } catch (err) {
+    console.error('Generate error:', err);
+    showError(err.message || 'Something went wrong. Please try again.');
+  } finally {
+    btn.disabled          = false;
+    spinner.style.display = 'none';
+    btnTxt.textContent    = '✦ Generate Again';
+  }
+}
+
+// ── RENDER RESULTS ──
+// ── RENDER RESULTS ──
+function renderResults(tool, items) {
+  const prefix   = tool === 'names' ? 'n' : tool === 'slogans' ? 's' : 'd';
+  const grid     = document.getElementById(prefix + '-grid');
+  const wrap     = document.getElementById(prefix + '-results');
+  const countLbl = document.getElementById(prefix + '-count-label');
+  grid.innerHTML = '';
+  wrap.style.display = 'block';
+  countLbl.textContent = items.length + ' generated';
+
+  items.forEach(function(item, i) {
+    const card = document.createElement('div');
+    card.className = 'result-card' + (tool === 'domains' ? ' domain-card' : '');
+    card.style.animationDelay = (i * 0.055) + 's';
+
+    let mainText = '', tagText = '', descText = '', extraHtml = '';
+
+    if (tool === 'names') {
+      mainText = item.name || '';
+      tagText  = item.style || '';
+      descText = (item.why || '') + (item.tagline ? '<br><em style="color:#555">"' + item.tagline + '"</em>' : '');
+    } else if (tool === 'slogans') {
+      mainText = '"' + (item.slogan || '') + '"';
+      tagText  = item.style || '';
+      descText = (item.why || '') + (item.emotion ? '<br><em style="color:#555">Evokes: ' + item.emotion + '</em>' : '');
+    } else {
+      mainText = item.domain || '';
+      tagText  = item.style || '';
+      descText = item.why || '';
+      extraHtml = '<div class="ext-row">' +
+        (item.extensions || []).map(function(e) {
+          return '<span class="ext-badge ' + (e === '.com' ? 'available' : 'check') + '">' + (item.domain || '') + e + '</span>';
+        }).join('') + '</div>';
+    }
+
+    const keyVal = tool === 'names' ? (item.name || '') :
+                   tool === 'slogans' ? (item.slogan || '') : (item.domain || '');
+    const safeKey = keyVal.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    const isFaved = favs[tool].has(keyVal);
+
+    card.innerHTML =
+      '<div class="result-main">' + mainText + '</div>' +
+      '<div class="result-tag">'  + tagText  + '</div>' +
+      '<div class="result-desc">' + descText + '</div>' +
+      extraHtml +
+      '<div class="card-actions">' +
+        '<button class="btn-sm" onclick="copyText(\'' + safeKey + '\', this)">Copy</button>' +
+        '<button class="btn-sm ' + (isFaved ? 'faved' : '') + '" ' +
+          'onclick="toggleFav(\'' + tool + '\',\'' + safeKey + '\',this)">' +
+          (isFaved ? '❤️ Saved' : '♡ Save') + '</button>' +
+      '</div>';
+
+    grid.appendChild(card);
+  });
+
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── UI HELPERS ──
+function showError(msg) {
+  const old = document.getElementById('api-error-toast');
+  if (old) old.remove();
+  const t = document.createElement('div');
+  t.id = 'api-error-toast';
+  t.style.cssText = [
+    'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);',
+    'background:#2a1a1a;border:1px solid #ff7c5c;color:#ff7c5c;',
+    'padding:12px 20px;border-radius:10px;font-size:0.82rem;',
+    'z-index:9999;max-width:380px;text-align:center;line-height:1.5;'
+  ].join('');
+  t.textContent = '⚠️ ' + msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function highlight(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.focus();
+  el.style.borderColor = '#ff6b6b';
+  setTimeout(() => el.style.borderColor = '', 1500);
+}
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(function() {
+    btn.textContent = '✓ Done!';
+    showToast('Copied!');
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+
+function toggleFav(tool, key, btn) {
+  if (favs[tool].has(key)) {
+    favs[tool].delete(key);
+    btn.classList.remove('faved');
+    btn.textContent = '♡ Save';
+  } else {
+    favs[tool].add(key);
+    btn.classList.add('faved');
+    btn.textContent = '❤️ Saved';
+  }
+  renderFavs(tool);
+}
+
+function renderFavs(tool) {
+  const prefix = tool === 'names' ? 'n' : tool === 'slogans' ? 's' : 'd';
+  const bar    = document.getElementById(prefix + '-favs-bar');
+  const list   = document.getElementById(prefix + '-favs-list');
+  if (!bar || !list) return;
+  if (favs[tool].size === 0) { bar.classList.remove('show'); return; }
+  bar.classList.add('show');
+  list.innerHTML = '';
+  favs[tool].forEach(function(key) {
+    const chip = document.createElement('div');
+    chip.className = 'fav-chip';
+    const safeKey = key.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    chip.innerHTML = key + ' <button onclick="removeFav(\'' + tool + '\',\'' + safeKey + '\')">✕</button>';
+    list.appendChild(chip);
+  });
+}
+
+function removeFav(tool, key) {
+  favs[tool].delete(key);
+  renderFavs(tool);
+}
+</script>
+<div style="text-align:center;padding:20px;font-size:0.75rem;color:#444;border-top:1px solid #1a1a26;margin-top:40px;">
+  <a href="index.html" style="color:#555;text-decoration:none;margin:0 10px;">Home</a>
+  <a href="biznamecraft-colors.html" style="color:#555;text-decoration:none;margin:0 10px;">Color Palette Generator</a>
+  <a href="biznamecraft-blog.html" style="color:#555;text-decoration:none;margin:0 10px;">Naming Guides</a>
+  <a href="biznamecraft-blog3.html" style="color:#555;text-decoration:none;margin:0 10px;">Free Name Generator Tips</a>
+</div>
+
+
+<script>
+// ── Dropdown ──
+function toggleDropdown() {
+  const dd = document.getElementById('toolsDropdown');
+  dd.classList.toggle('open');
+  document.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', dd.classList.contains('open'));
+}
+document.addEventListener('click', function(e) {
+  const dd = document.getElementById('toolsDropdown');
+  if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+});
+// ── Mobile menu ──
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.mobile-nav a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('mobileNav').classList.remove('open');
+    });
+  });
+});
+</script>
+</body>
+</html>
